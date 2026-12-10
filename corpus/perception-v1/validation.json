@@ -1,0 +1,8 @@
+{
+  "components_checked": 3059,
+  "minimum_components": 3000,
+  "passed": true,
+  "schema_errors": [],
+  "unique_component_ids": 3059,
+  "validation_scope": "Schema and retained source evidence. No per-component runtime execution required."
+}

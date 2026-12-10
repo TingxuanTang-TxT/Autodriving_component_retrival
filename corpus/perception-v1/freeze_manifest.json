@@ -1,0 +1,23 @@
+{
+  "components": 3059,
+  "files": {
+    "component_schema.json": "fe220dd09a1ce59cccb08a49a7bd4829665d1e94d8d087fb0a1830bc0f4e284d",
+    "components.jsonl": "534fbd2f824ef04d6ca7232eac47b161e60924995b890b837393db40ecba0a72",
+    "evidence_coverage.json": "2efcfb1451fc13ef94fbe107044755d8ea90c72adf6425842fbeaab749634375",
+    "source_manifest.json": "576a764900cd6a592a66f9e198897a4ff9cd68a3b94bdc3d47a64f6bc8b9f3cb",
+    "tensor_aliases_and_scope_holds.jsonl": "f6636e6dcca724a76aaa96df562a7f94d73916a681eb3b97938b35a147155f47",
+    "validation.json": "3000f4674e28ebf43ff459153149afe15ebee8c8c328828a42e0bff49f39faeb"
+  },
+  "frozen_at_utc": "2026-11-13T16:06:42.157177+00:00",
+  "identity_checks": [
+    "pinned URL and available full file digest",
+    "multi-range byte comparison",
+    "matching PyTorch tensor archive CRC and size inventory"
+  ],
+  "inputs": {
+    "mirror_checked_components.jsonl": "16a3f95c5be84ac5843cbe969aaba0b5d7b2e85c745bd7ab255e0ba536492d12",
+    "tensor_audit.jsonl": "5abad479b6ab99dad5719c2137ce6668eb5883127d0b5a1b8cbba98b2c0d6417"
+  },
+  "minimum_components": 3000,
+  "release": "perception-v1"
+}

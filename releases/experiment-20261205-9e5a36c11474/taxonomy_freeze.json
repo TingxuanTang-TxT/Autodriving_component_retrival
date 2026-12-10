@@ -1,0 +1,24 @@
+{
+  "taxonomy_sha256": "0b790922b4d09fadce7a6d56cc717826ec509675875e3c869b7092ad28e4f62e",
+  "freeze_kind": "immutable_experiment_candidate",
+  "structure": {
+    "nodes": 88,
+    "internal_nodes": 13,
+    "leaves": 75,
+    "edges": 87,
+    "single_dimension_per_internal_node_declared": true,
+    "structure_pass": true,
+    "semantic_mece_pass": null,
+    "full_corpus_leaf_equivalence_pass": null
+  },
+  "normalized_fact_regressions": {
+    "passed": 32,
+    "total": 32,
+    "synthetic": true
+  },
+  "semantic_mece_full_corpus": "pending_independent_evidence_audit",
+  "leaf_equivalence_and_substitutability": "not_established",
+  "independent_revalidation_required": true,
+  "tree_changed": false,
+  "reason": "No new source-backed partition counterexample identified during packet repair; interface-boundary guard is enforced in audit/retrieval, not conflated with primary-function root split."
+}

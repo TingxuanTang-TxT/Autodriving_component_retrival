@@ -1,0 +1,206 @@
+{
+  "components": 3059,
+  "coverage_fraction": {
+    "checkpoint_runtime_tested": 0.0,
+    "config": 0.309905,
+    "dataset": 0.144492,
+    "deployment_profiles": 0.021903,
+    "entrypoint": 1.0,
+    "evidence_sha256": 0.825106,
+    "fusion_flag_true": 0.02321,
+    "input_contract": 0.498529,
+    "input_interface_evidence": 0.520432,
+    "multiple_sensors_documented": 0.025499,
+    "normalized_family_id": 0.753514,
+    "output_contract": 0.51847,
+    "output_interface_evidence": 0.540373,
+    "sensor_modalities": 0.71592,
+    "target_latency": 0.0,
+    "tensor_fingerprint": 0.728669,
+    "weight_bytes": 0.91337,
+    "weight_sha256": 0.508336,
+    "weights": 1.0
+  },
+  "documented_evidence": {
+    "config": 948,
+    "dataset": 442,
+    "entrypoint": 3059,
+    "input_contract": 1525,
+    "output_contract": 1586,
+    "target_latency": 0,
+    "weights": 3059
+  },
+  "populated_metadata": {
+    "checkpoint_runtime_tested": 0,
+    "deployment_profiles": 67,
+    "evidence_sha256": 2524,
+    "fusion_flag_true": 71,
+    "input_interface_evidence": 1592,
+    "multiple_sensors_documented": 78,
+    "normalized_family_id": 2305,
+    "output_interface_evidence": 1653,
+    "sensor_modalities": 2190,
+    "tensor_fingerprint": 2229,
+    "weight_bytes": 2794,
+    "weight_sha256": 1555
+  },
+  "repository_revisions": 1555,
+  "tasks": {
+    "2d_object_detection": {
+      "components": 1870,
+      "evidence": {
+        "config": 53,
+        "dataset": 101,
+        "entrypoint": 1870,
+        "input_contract": 1152,
+        "output_contract": 1152,
+        "target_latency": 0,
+        "weights": 1870
+      }
+    },
+    "2d_tracking": {
+      "components": 7,
+      "evidence": {
+        "config": 7,
+        "dataset": 7,
+        "entrypoint": 7,
+        "input_contract": 0,
+        "output_contract": 0,
+        "target_latency": 0,
+        "weights": 7
+      }
+    },
+    "3d_object_detection": {
+      "components": 241,
+      "evidence": {
+        "config": 225,
+        "dataset": 98,
+        "entrypoint": 241,
+        "input_contract": 0,
+        "output_contract": 0,
+        "target_latency": 0,
+        "weights": 241
+      }
+    },
+    "3d_tracking": {
+      "components": 1,
+      "evidence": {
+        "config": 1,
+        "dataset": 1,
+        "entrypoint": 1,
+        "input_contract": 0,
+        "output_contract": 0,
+        "target_latency": 0,
+        "weights": 1
+      }
+    },
+    "image_segmentation": {
+      "components": 14,
+      "evidence": {
+        "config": 13,
+        "dataset": 0,
+        "entrypoint": 14,
+        "input_contract": 14,
+        "output_contract": 14,
+        "target_latency": 0,
+        "weights": 14
+      }
+    },
+    "instance_segmentation": {
+      "components": 97,
+      "evidence": {
+        "config": 19,
+        "dataset": 1,
+        "entrypoint": 97,
+        "input_contract": 77,
+        "output_contract": 77,
+        "target_latency": 0,
+        "weights": 97
+      }
+    },
+    "lane_detection": {
+      "components": 191,
+      "evidence": {
+        "config": 126,
+        "dataset": 1,
+        "entrypoint": 191,
+        "input_contract": 16,
+        "output_contract": 16,
+        "target_latency": 0,
+        "weights": 191
+      }
+    },
+    "moving_object_segmentation": {
+      "components": 3,
+      "evidence": {
+        "config": 0,
+        "dataset": 0,
+        "entrypoint": 3,
+        "input_contract": 0,
+        "output_contract": 0,
+        "target_latency": 0,
+        "weights": 3
+      }
+    },
+    "multitask_road_perception": {
+      "components": 1,
+      "evidence": {
+        "config": 0,
+        "dataset": 0,
+        "entrypoint": 1,
+        "input_contract": 0,
+        "output_contract": 0,
+        "target_latency": 0,
+        "weights": 1
+      }
+    },
+    "object_tracking": {
+      "components": 7,
+      "evidence": {
+        "config": 7,
+        "dataset": 0,
+        "entrypoint": 7,
+        "input_contract": 4,
+        "output_contract": 0,
+        "target_latency": 0,
+        "weights": 7
+      }
+    },
+    "panoptic_segmentation": {
+      "components": 5,
+      "evidence": {
+        "config": 3,
+        "dataset": 2,
+        "entrypoint": 5,
+        "input_contract": 0,
+        "output_contract": 0,
+        "target_latency": 0,
+        "weights": 5
+      }
+    },
+    "semantic_segmentation": {
+      "components": 615,
+      "evidence": {
+        "config": 487,
+        "dataset": 224,
+        "entrypoint": 615,
+        "input_contract": 262,
+        "output_contract": 327,
+        "target_latency": 0,
+        "weights": 615
+      }
+    },
+    "vectorized_map_perception": {
+      "components": 7,
+      "evidence": {
+        "config": 7,
+        "dataset": 7,
+        "entrypoint": 7,
+        "input_contract": 0,
+        "output_contract": 0,
+        "target_latency": 0,
+        "weights": 7
+      }
+    }
+  }
+}

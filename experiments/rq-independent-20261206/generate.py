@@ -1,0 +1,55 @@
+import json
+import sys
+from pathlib import Path
+root = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(root/'experiments/rq1-optimization-20261206'))
+import rq1_rank as old
+
+here = Path(__file__).resolve().parent
+snapshot = root/'releases/experiment-20261205-9e5a36c11474'
+r = old.pilot.Retriever(snapshot)
+pool = old.read(snapshot/'source_pool.json')
+signals = {row['component_id']:old.source_signals(row,pool) for row in r.records}
+docs = list(old.pilot.raw_documents(r.records))
+records = {c['component_id']:c for c in r.records}
+scenarios = old.read(here/'queries.json')
+rq1, rq2, blind = [], [], []
+for s in scenarios:
+    q = {k:s[k] for k in ('text','must')}
+    qid = s['id']
+    anchor = s.get('anchor')
+    ranks = {'constraint_rerank':old.ranked(r,q,signals,docs)[:11]}
+    scores = old.pilot.bm25(docs,q['text']+' '+json.dumps(q['must']))
+    ranks['bm25'] = [{'component_id':cid,'score':score} for cid,score in sorted(
+        ((cid,v) for cid,v in zip(records,scores) if old.pilot.assess(records[cid],r.audits.get(cid),q)['status']!='fail'),
+        key=lambda item:(-item[1],item[0]))[:11]]
+    for method in ('taxonomy','vector'):
+        outcome = r.search(q,method,k=11)
+        ranks[method] = sorted(
+            [{k:x[k] for k in ('component_id','score')} for x in outcome['matches']+outcome['needs_review']],
+            key=lambda x:(-x['score'], x['component_id']))[:11]
+    selected = set()
+    for method,items in sorted(ranks.items()):
+        rq1.append(dict(query_id=qid,method=method,results=items[:10]))
+        selected.update(x['component_id'] for x in items[:10])
+        if anchor:
+            replacements = [x for x in items if x['component_id']!=anchor][:5]
+            rq2.append(dict(query_id=qid,method=method,anchor=anchor,results=replacements))
+            selected.add(anchor)
+            selected.update(x['component_id'] for x in replacements)
+    for cid in sorted(selected):
+        record = records[cid]
+        blind.append(dict(query_id=qid,component_id=cid,scenario=s['text'],contract=s['contract'],
+                          mandatory_constraints=s['must'],component_name=record['name'],family=record['family'],
+                          selected_entrypoint=old.value(record,'selected_entrypoint'),weights=old.value(record,'weights'),
+                          source_ids=record['evidence_source_ids']))
+old.write_rows(here/'rq1_rankings.jsonl',rq1)
+old.write_rows(here/'rq2_rankings.jsonl',rq2)
+old.write_rows(here/'blind_candidates.jsonl',blind)
+old.write(here/'run_manifest.json',{'snapshot':str(snapshot.relative_to(root)),'fingerprint':old.read(snapshot/'fingerprint.json'),
+          'ranker_sha256':old.pilot.sha(Path(old.__file__).read_bytes()),
+          'retriever_sha256':old.pilot.sha((root/'pipelines/experiment_ready/retrieval.py').read_bytes()),
+          'pilot_sha256':old.pilot.sha(old.ENGINE.read_bytes()),'query_sha256':old.pilot.sha((here/'queries.json').read_bytes()),
+          'audit_pointer_sha256':r.audit_pointer_sha256,'components':len(records),'queries':len(scenarios),
+          'rq1_runs':len(rq1),'rq2_planned_runs':len(rq2),'blind_candidate_pairs':len(blind)})
+print(len(rq1),len(rq2),len(blind))

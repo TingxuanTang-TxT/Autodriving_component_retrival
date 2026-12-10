@@ -1,0 +1,88 @@
+Perception components
+├── object_tracking
+│   ├── camera_only
+│   │   ├── tracking_2d
+│   │   ├── tracking_3d
+│   │   ├── tracking_2d_and_3d
+│   │   ├── tracking_nonspatial
+│   │   └── tracking_other_dimensionality
+│   ├── lidar_only
+│   ├── radar_only
+│   ├── other_single_modality
+│   ├── multiple_required_modalities
+│   ├── no_required_sensor_modality
+│   └── variable_required_modality_sets
+├── occupancy_estimation
+├── local_map_perception
+├── lane_detection
+│   ├── image_lane_coordinates
+│   ├── image_lane_mask
+│   ├── ground_plane_lane_coordinates
+│   ├── ground_plane_lane_mask
+│   ├── metric_3d_lane
+│   ├── nonmetric_3d_lane_coordinates
+│   ├── other_documented_lane_geometry
+│   ├── multiple_primary_geometries
+│   └── no_primary_lane_geometry
+├── optical_flow_estimation
+├── segmentation
+│   ├── camera_only
+│   │   ├── semantic_segmentation
+│   │   │   ├── command_line
+│   │   │   ├── language_api
+│   │   │   ├── other_documented_surface
+│   │   │   └── multiple_surface_types
+│   │   ├── instance_segmentation
+│   │   ├── semantic_and_instance_objectives
+│   │   └── other_documented_objective_set
+│   ├── lidar_only
+│   ├── camera_and_lidar
+│   ├── other_single_required_set
+│   └── multiple_required_sets
+├── object_detection
+│   ├── camera_only
+│   │   ├── localization_1d
+│   │   ├── localization_2d
+│   │   │   ├── prepared_dataset
+│   │   │   ├── direct_media
+│   │   │   ├── direct_sample_data
+│   │   │   ├── middleware_message
+│   │   │   ├── other_documented_protocol
+│   │   │   ├── self_contained
+│   │   │   ├── combined_protocols
+│   │   │   ├── multimode_protocol
+│   │   │   ├── component_managed_capture
+│   │   │   └── component_managed_archive
+│   │   └── localization_3d
+│   │       ├── prepared_dataset
+│   │       ├── direct_media
+│   │       ├── direct_sample_data
+│   │       ├── middleware_message
+│   │       ├── other_documented_protocol
+│   │       ├── self_contained
+│   │       ├── combined_protocols
+│   │       ├── multimode_protocol
+│   │       ├── component_managed_capture
+│   │       └── component_managed_archive
+│   ├── lidar_only
+│   │   ├── has_3d_boxes
+│   │   │   ├── mixed_frame_availability
+│   │   │   ├── concurrent_output_frames
+│   │   │   ├── selectable_output_frame
+│   │   │   ├── lidar_frame
+│   │   │   ├── camera_frame
+│   │   │   ├── shared_lidar_camera_frame
+│   │   │   ├── other_fixed_frame
+│   │   │   ├── incoming_message_frame
+│   │   │   ├── other_documented_frame_rule
+│   │   │   └── frame_not_provided
+│   │   └── no_3d_boxes
+│   ├── radar_only
+│   ├── camera_and_lidar
+│   ├── camera_and_radar
+│   ├── lidar_and_radar
+│   ├── camera_lidar_and_radar
+│   ├── other_documented_set
+│   └── adaptive_sensor_contract
+├── multitask_perception
+└── other_documented_perception_function

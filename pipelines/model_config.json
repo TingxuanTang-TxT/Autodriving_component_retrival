@@ -1,0 +1,14 @@
+{
+  "default_model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "roles": {
+    "designer": "gpt-6-luna",
+    "classifier": "gpt-6-luna",
+    "refiner": "gpt-6-luna",
+    "validator": "gpt-6-luna",
+    "mece_validator": "gpt-6-luna",
+    "leaf_validator": "gpt-6-luna"
+  },
+  "allow_model_fallback": false,
+  "historical_model_receipts_are_immutable": true
+}

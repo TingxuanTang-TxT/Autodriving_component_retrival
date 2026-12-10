@@ -1,0 +1,1565 @@
+{
+  "version": "capability-scope-repair-2026-11-26",
+  "root": "root",
+  "nodes": {
+    "root": {
+      "id": "root",
+      "design": {
+        "categories": [
+          {
+            "definition": "Maintains individual object identities or tracks across observations.",
+            "exclusion_criteria": "Exclude per-observation detections, velocity estimates, and moving-object masks that do not establish identity or track maintenance. Detections carried within a track result do not establish a separate detection purpose.",
+            "inclusion_criteria": "The designated primary purpose is object tracking, or the primary result is documented as maintaining object identities or tracks across observations. Spatial dimensionality may be unspecified.",
+            "key": "object_tracking",
+            "name": "Object tracking"
+          },
+          {
+            "definition": "Estimates occupancy or free space at locations in the surroundings.",
+            "exclusion_criteria": "Exclude free-space labels that are only part of a general scene segmentation result and occupancy estimates documented only as auxiliary outputs.",
+            "inclusion_criteria": "The designated primary purpose is occupancy or free-space estimation, or the primary result is documented as an estimate of which spatial locations are occupied or free. An occupied/free grid qualifies when semantic segmentation also describes that same result and no primary purpose is designated.",
+            "key": "occupancy_estimation",
+            "name": "Occupancy estimation"
+          },
+          {
+            "definition": "Estimates a local map of road or map elements.",
+            "exclusion_criteria": "Exclude standalone lane localization without a documented local map result. Vector geometry, lane content, and generic use of the word map for an array or grid do not establish local mapping. With no designated primary purpose, an occupied/free result described as an occupancy map follows the occupancy rule.",
+            "inclusion_criteria": "The designated primary purpose is local map estimation, or the primary result is explicitly delivered as a local map of road or map elements. The documented contents may consist entirely of lane features.",
+            "key": "local_map_perception",
+            "name": "Local map perception"
+          },
+          {
+            "definition": "Identifies or localizes lanes or lane features as a standalone perception result.",
+            "exclusion_criteria": "Exclude lane labels within general scene segmentation and lane features documented only as map contents or auxiliary outputs. With no designated primary purpose, a single lane-boundary result explicitly delivered as a lane-only local map follows the local map rule.",
+            "inclusion_criteria": "The designated primary purpose is lane detection, or the primary result is documented as standalone lane identification or localization. Masks, coordinates, and vectors may encode that result.",
+            "key": "lane_detection",
+            "name": "Lane detection"
+          },
+          {
+            "definition": "Estimates apparent image motion between observations.",
+            "exclusion_criteria": "Exclude optical flow documented only as an internal method or an auxiliary output. Object velocities, moving-object masks, and tracks alone do not establish optical flow.",
+            "inclusion_criteria": "The designated primary purpose is optical flow estimation, or the primary result is documented as apparent image displacement between observations, including per-pixel optical flow.",
+            "key": "optical_flow_estimation",
+            "name": "Optical flow estimation"
+          },
+          {
+            "definition": "Assigns semantic or instance membership to observed elements.",
+            "exclusion_criteria": "Exclude memberships used only as a method, encoding, or supporting field for another primary result. With no designated primary purpose, apply the precedence in the dimension definition to a single result that also meets another family's criteria.",
+            "inclusion_criteria": "The designated primary purpose is segmentation, or the primary result is documented as semantic, instance, panoptic, image, or moving-object segmentation. A general scene segmentation result may include lane or free-space classes.",
+            "key": "segmentation",
+            "name": "Scene and object segmentation"
+          },
+          {
+            "definition": "Identifies and localizes individual objects as detections.",
+            "exclusion_criteria": "Exclude hypotheses supplied only as part of tracks or another primary result. Box geometry, class labels, and checkpoint names alone do not establish a detection purpose. Boxes that only summarize instance masks do not establish a distinct detection result.",
+            "inclusion_criteria": "The designated primary purpose is object detection, or the primary result is documented as localized individual object detections. This includes documented 2D and 3D object detection.",
+            "key": "object_detection",
+            "name": "Object detection"
+          },
+          {
+            "definition": "Performs a documented composite perception function with no designated primary constituent.",
+            "exclusion_criteria": "Exclude a designated primary function with auxiliary outputs, several descriptions of the same result, and competing claims whose relationship is unresolved.",
+            "inclusion_criteria": "The evidence establishes distinct co-primary perception functions or expressly identifies multitask perception as the inference purpose with no designated primary constituent. The explicit designation suffices when the constituent breakdown is unavailable.",
+            "key": "multitask_perception",
+            "name": "Multitask perception"
+          },
+          {
+            "definition": "Performs a documented single primary autonomous-driving perception function outside the named families.",
+            "exclusion_criteria": "Exclude named purposes, documented co-primary or composite purposes covered by multitask perception, out-of-domain functions, and missing or unresolved purposes.",
+            "inclusion_criteria": "The evidence establishes a single in-domain primary inference purpose, such as metric depth estimation, outside the named families. Retain the specific documented purpose.",
+            "key": "other_documented_perception_function",
+            "name": "Other documented perception function"
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. Classify each component by its documented primary inference purpose within autonomous-driving perception. Use a uniquely designated primary purpose when established. Assign multitask perception when the evidence establishes distinct co-primary functions or expressly identifies the component's inference purpose as multitask perception with no designated primary constituent. A method, encoding, result field, or alternate description of the same result does not establish a separate function. When multiple families apply to the same documented primary result and no unique primary purpose is designated, assign the first applicable family in this order: object tracking, occupancy estimation, local map perception, lane detection, optical flow estimation, segmentation, object detection. Apply this order only when the evidence establishes that the descriptions refer to the same result and that the result meets the relevant inclusion criteria. Assign a sufficiently evidenced single in-domain purpose outside the named families to other documented perception function. Leave the assignment unresolved when the purpose is insufficiently evidenced or when competing claims cannot be reconciled as descriptions of one result or as distinct co-primary functions.",
+        "dimension_name": "primary_perception_function",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false
+      },
+      "children": [
+        "root/object_tracking",
+        "root/occupancy_estimation",
+        "root/local_map_perception",
+        "root/lane_detection",
+        "root/optical_flow_estimation",
+        "root/segmentation",
+        "root/object_detection",
+        "root/multitask_perception",
+        "root/other_documented_perception_function"
+      ],
+      "definition_source_version": 2,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "baseline_structure",
+        "source_version": 2,
+        "rationale": "The revision retains documented primary inference purpose as the single dimension. Explicit precedence resolves overlapping descriptions of a known single result. With no designated primary purpose, an occupied/free grid described as semantic segmentation goes to occupancy estimation, and lane boundaries explicitly delivered as a lane-only local map go to local map perception. Both rules depend on the documented result, while missing or contradictory evidence remains unresolved and contributes no functional coverage. The pilot metrics report 54 aggregate assignments and zero failures. The reviewer identifies 12 visible records across detection, tracking, segmentation, and lane detection, so the aggregate count cannot be independently verified from the visible records. Those records do not exercise either revised boundary. VisionPilot's designated lane detection and BEVFusion's designated 3D detection retain their assignments. MapTR and YOLOPv2 illustrate mapping and multitask perception outside the visible pilot, and no occupancy or optical-flow record was supplied. The residual category covers evidenced purposes outside the named families. Multitask and residual membership can group different results, and even members of a named family can require different inference inputs, as shown by radar-only AttFuse and camera-plus-LiDAR BEVFusion. Substitution requires comparison of the documented purpose, required inference inputs, and relevant interface and deployment contracts. Missing contract facts remain unknown."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/object_tracking": {
+      "id": "root/object_tracking",
+      "design": {
+        "categories": [
+          {
+            "definition": "The record has one fixed required inference sensor modality set, exactly {camera}.",
+            "exclusion_criteria": "Exclude camera mentions that leave the full required set unspecified, other fixed sets, and distinct supported required sets.",
+            "inclusion_criteria": "Evidence establishes that camera is the sole required modality across the record's scope.",
+            "key": "camera_only",
+            "name": "Camera-only tracking"
+          },
+          {
+            "definition": "The record has one fixed required inference sensor modality set, exactly {LiDAR}.",
+            "exclusion_criteria": "Exclude LiDAR mentions that leave the full required set unspecified, other fixed sets, and distinct supported required sets.",
+            "inclusion_criteria": "Evidence establishes that LiDAR is the sole required modality across the record's scope.",
+            "key": "lidar_only",
+            "name": "LiDAR-only tracking"
+          },
+          {
+            "definition": "The record has one fixed required inference sensor modality set, exactly {radar}.",
+            "exclusion_criteria": "Exclude radar mentions that leave the full required set unspecified, other fixed sets, and distinct supported required sets.",
+            "inclusion_criteria": "Evidence establishes that radar is the sole required modality across the record's scope.",
+            "key": "radar_only",
+            "name": "Radar-only tracking"
+          },
+          {
+            "definition": "The record has one fixed required inference sensor modality set containing exactly one identified modality outside camera, LiDAR, and radar.",
+            "exclusion_criteria": "Exclude unidentified modalities, the three named singleton sets, empty sets, jointly required multimodal sets, and distinct supported required sets.",
+            "inclusion_criteria": "Evidence identifies the modality and establishes it as the sole required modality across the record's scope.",
+            "key": "other_single_modality",
+            "name": "Other single-modality tracking"
+          },
+          {
+            "definition": "The record has one fixed required inference sensor modality set containing at least two distinct modalities.",
+            "exclusion_criteria": "Exclude multiple streams of a single modality, optional inputs, and alternatives with distinct required sets.",
+            "inclusion_criteria": "Evidence establishes that the same set of at least two distinct modalities is jointly required across the record's scope.",
+            "key": "multiple_required_modalities",
+            "name": "Tracking with jointly required modalities"
+          },
+          {
+            "definition": "The record has one fixed required inference sensor modality set, which is empty.",
+            "exclusion_criteria": "Exclude missing or ambiguous sensor evidence, modality-specific requirements, and distinct supported required sets.",
+            "inclusion_criteria": "Evidence establishes that the tracking interface requires neither a modality-specific input nor sensor-specific provenance across the record's scope.",
+            "key": "no_required_sensor_modality",
+            "name": "Tracking with no required sensor modality"
+          },
+          {
+            "definition": "The record includes supported inference paths with at least two distinct required sensor modality sets.",
+            "exclusion_criteria": "Exclude optional inputs that leave the required set unchanged, paths with identical required sets, paths outside the record's scope, and unverified alternatives.",
+            "inclusion_criteria": "Evidence establishes at least two distinct required sets within the record's scope, such as separate camera-only and LiDAR-only paths or a modality-independent path and a modality-specific path.",
+            "key": "variable_required_modality_sets",
+            "name": "Tracking with variable modality requirements"
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. Classify distinct required sensor modality sets within this selected regime. Preserve the condition-to-minimal-sufficient-set relation. Deduplicate equal sets; include required provenance and exclude optional/training inputs. A fixed set requires evidence it applies throughout the scope; two distinct proven sets suffice for variable_required_modality_sets even if enumeration is incomplete. Do not borrow other configurations. Unknown or contradictory facts remain unresolved.",
+        "dimension_name": "required_inference_sensor_modalities",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false
+      },
+      "children": [
+        "root/object_tracking/camera_only",
+        "root/object_tracking/lidar_only",
+        "root/object_tracking/radar_only",
+        "root/object_tracking/other_single_modality",
+        "root/object_tracking/multiple_required_modalities",
+        "root/object_tracking/no_required_sensor_modality",
+        "root/object_tracking/variable_required_modality_sets"
+      ],
+      "definition_source_version": 2,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "baseline_structure",
+        "source_version": 2,
+        "rationale": "The revised scope rule and variable-sets category close the component-level gap identified by the reviewer. A component that supports camera-only and LiDAR-only inference has two distinct required sets. A record scoped to either individual path has one fixed set. The fixed-set categories cover empty sets, singletons, and jointly required multimodal sets. The two ByteTrack pilots, the FairMOT pilot, and the four CenterTrack design examples support camera-only assignment through their sensor metadata. The CenterTrack 2D and 3D task labels do not affect this assignment. Both Ada-Track examples remain unresolved because modality evidence is missing. The supplied diagnostic failure list is empty, and all five reported pilot assignments fall in camera-only, so the zero observed failure rate provides pilot evidence for that category alone."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/object_tracking/camera_only": {
+      "id": "root/object_tracking/camera_only",
+      "design": {
+        "categories": [
+          {
+            "definition": "The primary tracking outcome set is exactly {2D}.",
+            "exclusion_criteria": "The set includes any other spatial dimensionality or a nonspatial outcome, or the evidence cannot establish that the set is exactly {2D}.",
+            "inclusion_criteria": "The supplied task or inference output evidence establishes that all primary tracking outputs have 2D spatial geometry.",
+            "key": "tracking_2d",
+            "name": "2D primary tracks"
+          },
+          {
+            "definition": "The primary tracking outcome set is exactly {3D}.",
+            "exclusion_criteria": "The set includes any other spatial dimensionality or a nonspatial outcome, or the evidence cannot establish that the set is exactly {3D}.",
+            "inclusion_criteria": "The supplied task or inference output evidence establishes that all primary tracking outputs have 3D spatial geometry.",
+            "key": "tracking_3d",
+            "name": "3D primary tracks"
+          },
+          {
+            "definition": "The primary tracking outcome set is exactly {2D, 3D}.",
+            "exclusion_criteria": "Exclude exclusive dimensionality modes, missing either geometry, any additional primary geometry, or unknown complete output set.",
+            "inclusion_criteria": "Both 2D and 3D tracks are jointly delivered as primary outputs in this selected regime and are the only primary tracking geometries.",
+            "key": "tracking_2d_and_3d",
+            "name": "2D and 3D primary tracks"
+          },
+          {
+            "definition": "The primary tracking outcome set is exactly {nonspatial}.",
+            "exclusion_criteria": "Any primary tracking output has spatial geometry, or the evidence cannot establish that all primary tracking outputs lack spatial geometry.",
+            "inclusion_criteria": "The supplied evidence explicitly establishes that all primary tracking outputs lack spatial geometry.",
+            "key": "tracking_nonspatial",
+            "name": "Nonspatial primary tracks"
+          },
+          {
+            "definition": "The primary tracking outcome set includes a spatial dimensionality other than 2D or 3D, or combines spatial and nonspatial outcomes.",
+            "exclusion_criteria": "The outcome set is exactly {2D}, {3D}, {2D, 3D}, or {nonspatial}, or the evidence does not establish either qualifying condition.",
+            "inclusion_criteria": "The supplied evidence establishes at least one primary spatial dimensionality outside 2D and 3D, or establishes both a spatial and a nonspatial primary tracking outcome.",
+            "key": "tracking_other_dimensionality",
+            "name": "Other documented primary tracking geometries"
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. The complete set of spatial dimensionalities of primary object tracks produced at inference, including co-primary outputs within this selected regime only. Count an explicitly nonspatial primary tracking output as a distinct outcome in the set. Exclude secondary outputs. Leave a record unresolved when the evidence does not establish which category contains its complete set. Count only jointly delivered outputs in this regime; mutually exclusive 2D and 3D regimes must be separate records.",
+        "dimension_name": "primary_tracking_output_dimensionality",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false
+      },
+      "children": [
+        "root/object_tracking/camera_only/tracking_2d",
+        "root/object_tracking/camera_only/tracking_3d",
+        "root/object_tracking/camera_only/tracking_2d_and_3d",
+        "root/object_tracking/camera_only/tracking_nonspatial",
+        "root/object_tracking/camera_only/tracking_other_dimensionality"
+      ],
+      "definition_source_version": 2,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "baseline_structure",
+        "source_version": 2,
+        "rationale": "The supplied examples support retaining the 2D and 3D distinction. The revised split covers co-primary 2D and 3D outputs, supported modes with different primary dimensionalities, explicitly nonspatial outputs, and other documented dimensionality combinations. The two ByteTrack pilot records remain unresolved because their supplied evidence establishes object tracking from a video or image sequence and leaves primary track geometry unspecified. The added categories therefore do not resolve the observed pilot failures. Membership establishes only the primary tracking geometry and leaves detailed interface compatibility to separate evidence."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/object_tracking/camera_only/tracking_2d": {
+      "id": "root/object_tracking/camera_only/tracking_2d",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_tracking/camera_only/tracking_3d": {
+      "id": "root/object_tracking/camera_only/tracking_3d",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_tracking/camera_only/tracking_2d_and_3d": {
+      "id": "root/object_tracking/camera_only/tracking_2d_and_3d",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_tracking/camera_only/tracking_nonspatial": {
+      "id": "root/object_tracking/camera_only/tracking_nonspatial",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_tracking/camera_only/tracking_other_dimensionality": {
+      "id": "root/object_tracking/camera_only/tracking_other_dimensionality",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_tracking/lidar_only": {
+      "id": "root/object_tracking/lidar_only",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_tracking/radar_only": {
+      "id": "root/object_tracking/radar_only",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_tracking/other_single_modality": {
+      "id": "root/object_tracking/other_single_modality",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_tracking/multiple_required_modalities": {
+      "id": "root/object_tracking/multiple_required_modalities",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_tracking/no_required_sensor_modality": {
+      "id": "root/object_tracking/no_required_sensor_modality",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_tracking/variable_required_modality_sets": {
+      "id": "root/object_tracking/variable_required_modality_sets",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/occupancy_estimation": {
+      "id": "root/occupancy_estimation",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/local_map_perception": {
+      "id": "root/local_map_perception",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/lane_detection": {
+      "id": "root/lane_detection",
+      "design": {
+        "categories": [
+          {
+            "definition": "The sole primary geometry form is a lane point, coordinate sequence, keypoint set, or curve in the image plane.",
+            "exclusion_criteria": "Exclude raster masks, boxes, and results with more than one primary geometry form.",
+            "inclusion_criteria": "Documentation establishes an image-plane lane coordinate or curve representation.",
+            "key": "image_lane_coordinates",
+            "name": "Image-plane lane coordinates"
+          },
+          {
+            "definition": "The sole primary geometry form is a dense lane mask in the image plane.",
+            "exclusion_criteria": "Exclude non-image-plane rasters, coordinate geometry, and results with more than one primary geometry form.",
+            "inclusion_criteria": "Documentation establishes an image-plane raster whose cells indicate lane membership.",
+            "key": "image_lane_mask",
+            "name": "Image-plane lane mask"
+          },
+          {
+            "definition": "The sole primary geometry form is a lane point, coordinate sequence, keypoint set, or curve in a documented two-dimensional ground plane.",
+            "exclusion_criteria": "Exclude image-plane geometry, raster masks, boxes, three-dimensional coordinates, and results with more than one primary geometry form.",
+            "inclusion_criteria": "Documentation establishes a two-dimensional ground-plane frame and a coordinate or curve representation.",
+            "key": "ground_plane_lane_coordinates",
+            "name": "Ground-plane lane coordinates"
+          },
+          {
+            "definition": "The sole primary geometry form is a dense lane mask on a documented two-dimensional ground-plane grid.",
+            "exclusion_criteria": "Exclude image-plane masks, coordinate geometry, and results with more than one primary geometry form.",
+            "inclusion_criteria": "Documentation establishes a ground-plane raster whose cells indicate lane membership.",
+            "key": "ground_plane_lane_mask",
+            "name": "Ground-plane lane mask"
+          },
+          {
+            "definition": "The sole primary geometry form is a lane point, coordinate sequence, keypoint set, or curve in documented metric three-dimensional space.",
+            "exclusion_criteria": "Exclude documented nonmetric geometry, geometry of unknown metric status, and results with more than one primary geometry form.",
+            "inclusion_criteria": "Documentation establishes both three-dimensional geometry and a metric scale at the primary output interface.",
+            "key": "metric_3d_lane",
+            "name": "Metric 3D lane coordinates"
+          },
+          {
+            "definition": "The sole primary geometry form is a lane point, coordinate sequence, keypoint set, or curve in documented nonmetric three-dimensional space.",
+            "exclusion_criteria": "Exclude metric geometry, geometry of unknown metric status, and results with more than one primary geometry form.",
+            "inclusion_criteria": "Documentation establishes a three-dimensional representation with a nonmetric scale, such as scale-free coordinates, at the primary output interface.",
+            "key": "nonmetric_3d_lane_coordinates",
+            "name": "Nonmetric 3D lane coordinates"
+          },
+          {
+            "definition": "The sole primary lane geometry form is documented and falls outside every named single-form category.",
+            "exclusion_criteria": "Exclude named forms, results with more than one primary geometry form, and cases where missing evidence prevents distinguishing a named form from a residual form.",
+            "inclusion_criteria": "Evidence identifies a distinct residual geometry form, such as lane-related boxes, and establishes enough about it to rule out the named single-form categories.",
+            "key": "other_documented_lane_geometry",
+            "name": "Other documented lane geometry"
+          },
+          {
+            "definition": "The primary lane output exposes at least two distinct documented geometry forms.",
+            "exclusion_criteria": "Exclude repeated instances of one form, rendering or serialization of the same form, intermediate outputs, and visualization-only or explicitly secondary geometry.",
+            "inclusion_criteria": "Evidence establishes multiple primary forms as separate results or as constituents of a single primary result. An image-plane polyline and a metric 3D curve qualify when both are primary.",
+            "key": "multiple_primary_geometries",
+            "name": "Multiple primary lane geometry forms"
+          },
+          {
+            "definition": "The documented primary lane output contains no spatial lane geometry.",
+            "exclusion_criteria": "Exclude any documented primary geometry and any case where the presence of geometry is unknown.",
+            "inclusion_criteria": "The documented primary interface is geometry-free, such as an interface that returns only lane attributes and exposes no geometry through its official decoder.",
+            "key": "no_primary_lane_geometry",
+            "name": "No primary lane geometry"
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. Classify the geometry forms exposed by the documented primary lane output at the inference interface, including forms emitted by an officially specified decoder. Use a documented primary designation when one exists. Count distinct geometry forms, whether exposed as separate co-primary results or as fields of one primary result. Ignore intermediates, visualization-only forms, and repeated instances of the same form. Apply the multiple category first when two or more distinct forms are primary. With one form, apply the matching named category or the affirmative residual. Use the no-geometry category only when documentation establishes that the primary lane output has no geometry. Leave missing or conflicting evidence unresolved, including cases where metric status or which outputs are primary cannot be determined and would change the assignment. Count only forms jointly delivered in this selected output bundle; exclusive mask-versus-curve regimes must be split before routing. Preserve simultaneous delivery and coordinate units in the capability facts.",
+        "dimension_name": "lane_output_geometry",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false
+      },
+      "children": [
+        "root/lane_detection/image_lane_coordinates",
+        "root/lane_detection/image_lane_mask",
+        "root/lane_detection/ground_plane_lane_coordinates",
+        "root/lane_detection/ground_plane_lane_mask",
+        "root/lane_detection/metric_3d_lane",
+        "root/lane_detection/nonmetric_3d_lane_coordinates",
+        "root/lane_detection/other_documented_lane_geometry",
+        "root/lane_detection/multiple_primary_geometries",
+        "root/lane_detection/no_primary_lane_geometry"
+      ],
+      "definition_source_version": 4,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "passed_node_mece",
+        "source_version": 4,
+        "rationale": "Each category describes the geometry exposed at the primary lane-output interface. The single-form categories use documented frame, representation, and metric status where relevant. The multiple category covers composite and separate interfaces using the same rule. An assignment supports substitution screening, with exact units, frame conventions, schemas, and decoding requirements still to be checked."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/lane_detection/image_lane_coordinates": {
+      "id": "root/lane_detection/image_lane_coordinates",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/lane_detection/image_lane_mask": {
+      "id": "root/lane_detection/image_lane_mask",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/lane_detection/ground_plane_lane_coordinates": {
+      "id": "root/lane_detection/ground_plane_lane_coordinates",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/lane_detection/ground_plane_lane_mask": {
+      "id": "root/lane_detection/ground_plane_lane_mask",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/lane_detection/metric_3d_lane": {
+      "id": "root/lane_detection/metric_3d_lane",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/lane_detection/nonmetric_3d_lane_coordinates": {
+      "id": "root/lane_detection/nonmetric_3d_lane_coordinates",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/lane_detection/other_documented_lane_geometry": {
+      "id": "root/lane_detection/other_documented_lane_geometry",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/lane_detection/multiple_primary_geometries": {
+      "id": "root/lane_detection/multiple_primary_geometries",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/lane_detection/no_primary_lane_geometry": {
+      "id": "root/lane_detection/no_primary_lane_geometry",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/optical_flow_estimation": {
+      "id": "root/optical_flow_estimation",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/segmentation": {
+      "id": "root/segmentation",
+      "design": {
+        "categories": [
+          {
+            "definition": "The collection contains exactly one required sensor set, consisting of camera alone.",
+            "exclusion_criteria": "The collection includes a different required sensor set, or the evidence leaves the collection incomplete.",
+            "inclusion_criteria": "The supplied evidence establishes that every supported segmentation inference configuration requires camera as its sole sensor modality.",
+            "key": "camera_only",
+            "name": "Camera only"
+          },
+          {
+            "definition": "The collection contains exactly one required sensor set, consisting of LiDAR alone.",
+            "exclusion_criteria": "The collection includes a different required sensor set, or the evidence leaves the collection incomplete.",
+            "inclusion_criteria": "The supplied evidence establishes that every supported segmentation inference configuration requires LiDAR as its sole sensor modality.",
+            "key": "lidar_only",
+            "name": "LiDAR only"
+          },
+          {
+            "definition": "The collection contains exactly one required sensor set, consisting of camera and LiDAR jointly.",
+            "exclusion_criteria": "Any supported configuration has a different required sensor set, or the evidence leaves the collection incomplete.",
+            "inclusion_criteria": "The supplied evidence establishes that every supported segmentation inference configuration requires both camera and LiDAR as its only required sensor modalities. Optional inputs are compatible with this category.",
+            "key": "camera_and_lidar",
+            "name": "Camera and LiDAR"
+          },
+          {
+            "definition": "The collection contains exactly one known required sensor set outside the three named sets.",
+            "exclusion_criteria": "The sole set is one of the three named sets, the collection contains multiple distinct sets, or the evidence leaves the collection incomplete.",
+            "inclusion_criteria": "The supplied evidence establishes the same exact required sensor set for every supported segmentation inference configuration, and that set differs from camera alone, LiDAR alone, and camera plus LiDAR. A confirmed empty set qualifies.",
+            "key": "other_single_required_set",
+            "name": "Other single required sensor set"
+          },
+          {
+            "definition": "The collection contains at least two distinct exact required sensor sets.",
+            "exclusion_criteria": "Exclude scopes with no proof of two distinct sets, contradictory evidence and sets borrowed from other regimes or entrypoints.",
+            "inclusion_criteria": "At least two distinct exact required sensor sets are positively established within this selected regime. Further unknown sets do not change this category; record enumeration completeness separately.",
+            "key": "multiple_required_sets",
+            "name": "Multiple required sensor sets"
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. Classify exact minimal required sensor sets within this selected regime. A singleton collection is camera_only, lidar_only, camera_and_lidar or other_single_required_set (including positively empty). Two distinct proven sets suffice for multiple_required_sets. Fixed membership needs proof that the collection is singleton; unknown further configurations within the regime prevent fixed membership, but not a proven multiple category. Never aggregate other entrypoints or modes with different objectives.",
+        "dimension_name": "required_inference_sensor_sets",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false
+      },
+      "children": [
+        "root/segmentation/camera_only",
+        "root/segmentation/lidar_only",
+        "root/segmentation/camera_and_lidar",
+        "root/segmentation/other_single_required_set",
+        "root/segmentation/multiple_required_sets"
+      ],
+      "definition_source_version": 2,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "baseline_structure",
+        "source_version": 2,
+        "rationale": "The revised split classifies each component once across its supported configurations. It covers additional modality combinations such as radar alone or camera, LiDAR, and radar jointly, and gives components with alternative configurations their own category. Optional radar in a configuration that requires camera and LiDAR leaves the required set unchanged. Retain the exact required sets in assignment evidence so users can check each supported configuration against their available sensors. The eight diagnostic failures remain unresolved because the JPEG calls and prediction script paths leave the complete inference sensor requirements unspecified. The revised boundaries address the coverage and overlap findings, while the pilot evidence gap and failed threshold remain."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/segmentation/camera_only": {
+      "id": "root/segmentation/camera_only",
+      "design": {
+        "categories": [
+          {
+            "definition": "Semantic category membership is the sole documented primary segmentation objective.",
+            "exclusion_criteria": "Exclude entry points with a documented primary instance segmentation objective or an unresolved primary objective.",
+            "inclusion_criteria": "Include an entry point with explicit semantic segmentation task metadata or an inference contract that identifies semantic category membership as its sole primary segmentation objective.",
+            "key": "semantic_segmentation",
+            "name": "Semantic segmentation only"
+          },
+          {
+            "definition": "Individual instance membership is the sole documented primary segmentation objective.",
+            "exclusion_criteria": "Exclude entry points with a documented primary semantic segmentation objective or an unresolved primary objective.",
+            "inclusion_criteria": "Include an entry point with explicit instance segmentation task metadata or an inference contract that identifies individual instance membership as its sole primary segmentation objective. Category labels attached to instance predictions are insufficient evidence of a separate semantic segmentation objective.",
+            "key": "instance_segmentation",
+            "name": "Instance segmentation only"
+          },
+          {
+            "definition": "Semantic category membership and individual instance membership are both documented as primary objectives of the selected output bundle.",
+            "exclusion_criteria": "Exclude exclusive selectable objectives, objectives in different regimes or entrypoints, auxiliary-only objectives and unresolved primary status. Class labels on instances alone do not establish semantic segmentation.",
+            "inclusion_criteria": "Both semantic category membership and object instance membership are co-primary and jointly delivered in this selected output bundle, e.g. a documented panoptic result.",
+            "key": "semantic_and_instance_objectives",
+            "name": "Semantic and instance objectives"
+          },
+          {
+            "key": "other_documented_objective_set",
+            "name": "Other documented segmentation objective set",
+            "definition": "A fully known primary objective set outside exactly semantic, instance, or both.",
+            "inclusion_criteria": "Positive evidence of the complete alternative objective set, including explicitly nonsemantic, non-object superpixel partitioning.",
+            "exclusion_criteria": "Exclude the three named exact sets, insufficient evidence and objectives outside this capability scope."
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. Classify PRIMARY segmentation objectives jointly delivered in this selected output bundle: exactly {semantic}, exactly {instance}, exactly {semantic,instance}, or other_documented_objective_set. Semantic means category membership, instance means individual object membership. Alternate exclusive objectives are separate capability records. Unknown objectives remain unresolved; residual requires a positively known complete objective set outside the three named sets.",
+        "dimension_name": "primary_segmentation_task",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false
+      },
+      "children": [
+        "root/segmentation/camera_only/semantic_segmentation",
+        "root/segmentation/camera_only/instance_segmentation",
+        "root/segmentation/camera_only/semantic_and_instance_objectives",
+        "root/segmentation/camera_only/other_documented_objective_set"
+      ],
+      "definition_source_version": 2,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "baseline_structure",
+        "source_version": 2,
+        "rationale": "The revised names and criteria distinguish the three nonempty sets of primary objectives under the parent definition. The dual-objective category describes the scope of the entry point. When a caller requires both memberships in one invocation, the inference contract must establish that capability separately. The two panoptic examples identified by the reviewer support the dual-objective category. The 26-record pilot reports 24 semantic assignments, one instance assignment, and one unresolved record, and meets the failure threshold. For the unresolved record, the generic image_segmentation label, RGB input, image masks, and checkpoint identifier do not establish a primary objective. This is missing evidence for assignment rather than a missing functional category."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/segmentation/camera_only/semantic_segmentation": {
+      "id": "root/segmentation/camera_only/semantic_segmentation",
+      "design": {
+        "categories": [
+          {
+            "definition": "Command line is the only identifiable documented invocation surface type.",
+            "exclusion_criteria": "Exclude selected capability records with another identifiable documented surface type and selected capability records whose evidence does not establish a command-line inference entrypoint.",
+            "inclusion_criteria": "Include a caller-facing inference command, executable, or script documented as an inference entrypoint. Identify the invoked executable or script separately from its arguments. Count all such entrypoints as one surface type regardless of script language or filename.",
+            "key": "command_line",
+            "name": "Command line"
+          },
+          {
+            "definition": "A direct programming-language call is the only identifiable documented invocation surface type.",
+            "exclusion_criteria": "Exclude selected capability records with another identifiable documented surface type. Do not count implementation calls unless they are documented as caller-facing inference entrypoints.",
+            "inclusion_criteria": "Include an explicitly documented inference function, method, or other callable that the caller invokes directly in code, including the SuperGradients .predict(image) calls.",
+            "key": "language_api",
+            "name": "Language API"
+          },
+          {
+            "definition": "Exactly one identifiable caller-facing inference surface type is documented, outside command-line and language API invocation.",
+            "exclusion_criteria": "Exclude selected capability records with command-line or language API evidence, selected capability records with multiple identifiable surface types, and selected capability records with insufficient evidence to establish any invocation type.",
+            "inclusion_criteria": "Require positive evidence of a distinct invocation type, such as a service endpoint the caller can request directly or a graphical control the caller can use to run inference.",
+            "key": "other_documented_surface",
+            "name": "Other documented surface"
+          },
+          {
+            "definition": "Two or more distinct caller-facing inference invocation surface types are identifiable for the same selected capability record.",
+            "exclusion_criteria": "Exclude independent CLI/API entrypoints even within one component, surfaces for other objectives, ambiguous evidence, internal calls and repeated surfaces of the same type.",
+            "inclusion_criteria": "At least two caller surface types are explicitly guaranteed by one composite public endpoint contract for the same selected semantic bundle. Independent entrypoints must remain separate capability records.",
+            "key": "multiple_surface_types",
+            "name": "Multiple documented surface types"
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. Classify invocation surfaces that implement THIS selected semantic output contract. A named CLI endpoint is command_line; a named language callable is language_api; a named other surface is other_documented_surface. Multiple equivalent surfaces are only counted if explicitly part of this entrypoint contract and proven to expose the same semantic output. Do not count instance-only APIs elsewhere in the component. Missing surfaces remain unresolved. Use existing category keys and their exact singleton-versus-multiple rules. Multiple surfaces are a reserved case only for an explicitly declared composite public endpoint with a shared semantic-output contract; never aggregate independent entrypoints.",
+        "dimension_name": "documented_inference_invocation_surface",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false
+      },
+      "children": [
+        "root/segmentation/camera_only/semantic_segmentation/command_line",
+        "root/segmentation/camera_only/semantic_segmentation/language_api",
+        "root/segmentation/camera_only/semantic_segmentation/other_documented_surface",
+        "root/segmentation/camera_only/semantic_segmentation/multiple_surface_types"
+      ],
+      "definition_source_version": 2,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "baseline_structure",
+        "source_version": 2,
+        "rationale": "Merging the three script categories gives all 21 script pilot records a command-line assignment and keeps components with several scripts in one category. For FastFCN, the invoked path is demo/image_demo.py and the trailing <checkpoint> is an argument. The five SuperGradients records document direct Python method calls, so all five qualify for Language API with their input and output contracts still unknown. The multiple-surface category resolves component-level overlap, and the other-surface category requires positive evidence of a distinct caller-facing mechanism. Records with no identifiable surface remain unresolved. Surface type supports integration discovery, while substitution requires separate evidence about signatures, arguments, inputs, and outputs."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/segmentation/camera_only/semantic_segmentation/command_line": {
+      "id": "root/segmentation/camera_only/semantic_segmentation/command_line",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/segmentation/camera_only/semantic_segmentation/language_api": {
+      "id": "root/segmentation/camera_only/semantic_segmentation/language_api",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/segmentation/camera_only/semantic_segmentation/other_documented_surface": {
+      "id": "root/segmentation/camera_only/semantic_segmentation/other_documented_surface",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/segmentation/camera_only/semantic_segmentation/multiple_surface_types": {
+      "id": "root/segmentation/camera_only/semantic_segmentation/multiple_surface_types",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/segmentation/camera_only/instance_segmentation": {
+      "id": "root/segmentation/camera_only/instance_segmentation",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/segmentation/camera_only/semantic_and_instance_objectives": {
+      "id": "root/segmentation/camera_only/semantic_and_instance_objectives",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/segmentation/lidar_only": {
+      "id": "root/segmentation/lidar_only",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/segmentation/camera_and_lidar": {
+      "id": "root/segmentation/camera_and_lidar",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/segmentation/other_single_required_set": {
+      "id": "root/segmentation/other_single_required_set",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/segmentation/multiple_required_sets": {
+      "id": "root/segmentation/multiple_required_sets",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_detection": {
+      "id": "root/object_detection",
+      "design": {
+        "categories": [
+          {
+            "definition": "The invariant documented minimal sufficient sensor type set is exactly camera.",
+            "exclusion_criteria": "Exclude adaptive contracts, different invariant sets, and unresolved contracts.",
+            "inclusion_criteria": "The invariant documented minimal sufficient sensor type set is exactly camera.",
+            "key": "camera_only",
+            "name": "camera"
+          },
+          {
+            "definition": "The invariant documented minimal sufficient sensor type set is exactly LiDAR.",
+            "exclusion_criteria": "Exclude adaptive contracts, different invariant sets, and unresolved contracts.",
+            "inclusion_criteria": "The invariant documented minimal sufficient sensor type set is exactly LiDAR.",
+            "key": "lidar_only",
+            "name": "LiDAR"
+          },
+          {
+            "definition": "The invariant documented minimal sufficient sensor type set is exactly radar.",
+            "exclusion_criteria": "Exclude adaptive contracts, different invariant sets, and unresolved contracts.",
+            "inclusion_criteria": "The invariant documented minimal sufficient sensor type set is exactly radar.",
+            "key": "radar_only",
+            "name": "radar"
+          },
+          {
+            "definition": "The invariant documented minimal sufficient sensor type set is exactly camera + LiDAR.",
+            "exclusion_criteria": "Exclude adaptive contracts, different invariant sets, and unresolved contracts.",
+            "inclusion_criteria": "The invariant documented minimal sufficient sensor type set is exactly camera + LiDAR.",
+            "key": "camera_and_lidar",
+            "name": "camera + LiDAR"
+          },
+          {
+            "definition": "The invariant documented minimal sufficient sensor type set is exactly camera + radar.",
+            "exclusion_criteria": "Exclude adaptive contracts, different invariant sets, and unresolved contracts.",
+            "inclusion_criteria": "The invariant documented minimal sufficient sensor type set is exactly camera + radar.",
+            "key": "camera_and_radar",
+            "name": "camera + radar"
+          },
+          {
+            "definition": "The invariant documented minimal sufficient sensor type set is exactly LiDAR + radar.",
+            "exclusion_criteria": "Exclude adaptive contracts, different invariant sets, and unresolved contracts.",
+            "inclusion_criteria": "The invariant documented minimal sufficient sensor type set is exactly LiDAR + radar.",
+            "key": "lidar_and_radar",
+            "name": "LiDAR + radar"
+          },
+          {
+            "definition": "The invariant documented minimal sufficient sensor type set is exactly camera + LiDAR + radar.",
+            "exclusion_criteria": "Exclude adaptive contracts, different invariant sets, and unresolved contracts.",
+            "inclusion_criteria": "The invariant documented minimal sufficient sensor type set is exactly camera + LiDAR + radar.",
+            "key": "camera_lidar_and_radar",
+            "name": "camera + LiDAR + radar"
+          },
+          {
+            "definition": "An invariant minimal sufficient set outside the seven named sets.",
+            "exclusion_criteria": "Exclude named sets, adaptive contracts, and unresolved contracts.",
+            "inclusion_criteria": "The exact set is documented and contains an additional modality or is explicitly empty.",
+            "key": "other_documented_set",
+            "name": "Other fixed sensor set"
+          },
+          {
+            "definition": "Minimal sufficient sets vary within or across supported conditions.",
+            "exclusion_criteria": "Exclude supplemental options that never appear in a minimal set, switches between separate released variants, and switches among instances of one sensor type.",
+            "inclusion_criteria": "At least two alternatives in one condition or at least two supported conditions with different minimal sets.",
+            "key": "adaptive_sensor_contract",
+            "name": "Adaptive sensor contract"
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. For one released inference variant and its documented supported conditions, list the inclusion-minimal sufficient sensor-type sets within each condition. A sufficient set supplies evidence that the same detector can perform the task; training labels and optional inputs that never enter a minimal set do not count. First assign adaptive if any one condition admits multiple distinct minimal sets, or any two conditions differ in their minimal sets. This includes a set that works everywhere while a different set works only in certain conditions, and one set that strictly contains a set viable in a different condition. Otherwise, where one exact minimal set is established across the contract, use the matching fixed category or the affirmative fixed residual. Distinguish proven empty requirements from absence of evidence. If incomplete evidence could change the assignment, leave unresolved. Treat switches among sensors of the same type as metadata.",
+        "dimension_name": "required_inference_sensor_contract",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false
+      },
+      "children": [
+        "root/object_detection/camera_only",
+        "root/object_detection/lidar_only",
+        "root/object_detection/radar_only",
+        "root/object_detection/camera_and_lidar",
+        "root/object_detection/camera_and_radar",
+        "root/object_detection/lidar_and_radar",
+        "root/object_detection/camera_lidar_and_radar",
+        "root/object_detection/other_documented_set",
+        "root/object_detection/adaptive_sensor_contract"
+      ],
+      "definition_source_version": 5,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "passed_node_mece",
+        "source_version": 5,
+        "rationale": "Adaptive contracts have priority. Fixed contracts partition invariant sets by exact identity. Preserve the full condition-to-set mapping for Leaf checks."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/object_detection/camera_only": {
+      "id": "root/object_detection/camera_only",
+      "design": {
+        "categories": [
+          {
+            "definition": "The maximum primary localization dimensionality is one.",
+            "exclusion_criteria": "The established maximum is two or three, or the evidence is insufficient to determine the maximum.",
+            "inclusion_criteria": "An explicit primary task declaration or documented primary output establishes localization along one spatial coordinate, such as range alone, and the evidence is sufficient to determine that one is the maximum.",
+            "key": "localization_1d",
+            "name": "1D object localization"
+          },
+          {
+            "definition": "The maximum primary localization dimensionality is two, regardless of the coordinate frame.",
+            "exclusion_criteria": "The established maximum is one or three, or the evidence is insufficient to determine the maximum.",
+            "inclusion_criteria": "An explicit primary task declaration or documented primary output establishes localization in two spatial dimensions, such as the image plane or a bird's-eye ground plane, and the evidence is sufficient to determine that two is the maximum.",
+            "key": "localization_2d",
+            "name": "2D object localization"
+          },
+          {
+            "definition": "The maximum primary localization dimensionality is three, regardless of the coordinate frame.",
+            "exclusion_criteria": "The established maximum is one or two, or the evidence is insufficient to establish primary 3D localization.",
+            "inclusion_criteria": "An explicit primary task declaration or documented primary output establishes localization in three spatial dimensions. This includes components with separate primary image-plane detections.",
+            "key": "localization_3d",
+            "name": "3D object localization"
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. The greatest number of spatial dimensions in which any primary detection result localizes individual objects. Use explicit primary task declarations or documented primary output semantics. Take the maximum when multiple distinct primary localization results are established. Leave the assignment unresolved when missing or contradictory evidence prevents determining the maximum. Ignore secondary outputs and intermediate representations. Take maximum only among jointly delivered primary results in the selected output bundle. Never take maximum over exclusive regimes. Retain every lower-dimensional supported result in capability_index for retrieval.",
+        "dimension_name": "maximum_primary_localization_dimensionality",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false
+      },
+      "children": [
+        "root/object_detection/camera_only/localization_1d",
+        "root/object_detection/camera_only/localization_2d",
+        "root/object_detection/camera_only/localization_3d"
+      ],
+      "definition_source_version": 2,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "baseline_structure",
+        "source_version": 2,
+        "rationale": "Using the maximum gives components with both primary 2D and 3D detections one assignment. Applying dimensionality consistently across coordinate spaces covers ground-plane object centers as 2D and adds coverage for range-only object localization when documented. Explicit task declarations preserve the supplied pilot assignments even where output fields are missing. A lidar coordinate frame for a documented 3D result does not establish a lidar inference input. Coordinate space and output format can still matter for downstream compatibility."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/object_detection/camera_only/localization_1d": {
+      "id": "root/object_detection/camera_only/localization_1d",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_detection/camera_only/localization_2d": {
+      "id": "root/object_detection/camera_only/localization_2d",
+      "design": {
+        "categories": [
+          {
+            "definition": "The published non-middleware boundary requires a named dataset, split, dataset organization or adapter.",
+            "exclusion_criteria": "Exclude multiple distinct profiles, a joint profile, and unverified or internal-only representations.",
+            "inclusion_criteria": "The sole profile contains only this family. The published non-middleware boundary requires a named dataset, split, dataset organization or adapter.",
+            "key": "prepared_dataset",
+            "name": "Prepared dataset adapter"
+          },
+          {
+            "definition": "At the non-middleware boundary the caller supplies files, media URLs, or ongoing streams of observations, including streams backed by memory, without a required dataset binding.",
+            "exclusion_criteria": "Exclude multiple distinct profiles, a joint profile, and unverified or internal-only representations.",
+            "inclusion_criteria": "The sole profile contains only this family. At the non-middleware boundary the caller supplies files, media URLs, or ongoing streams of observations, including streams backed by memory, without a required dataset binding.",
+            "key": "direct_media",
+            "name": "Direct sensor media"
+          },
+          {
+            "definition": "At the non-middleware boundary the caller supplies finite in-memory per-sample observation payloads, outside any required dataset or ongoing stream.",
+            "exclusion_criteria": "Exclude multiple distinct profiles, a joint profile, and unverified or internal-only representations.",
+            "inclusion_criteria": "The sole profile contains only this family. At the non-middleware boundary the caller supplies finite in-memory per-sample observation payloads, outside any required dataset or ongoing stream.",
+            "key": "direct_sample_data",
+            "name": "Direct in-memory sample data"
+          },
+          {
+            "definition": "The specified public endpoint receives observations or an observation-bearing adapter through a declared middleware topic, service or message, regardless of payload format.",
+            "exclusion_criteria": "Exclude multiple distinct profiles, a joint profile, and unverified or internal-only representations.",
+            "inclusion_criteria": "The sole profile contains only this family. The specified public endpoint receives observations or an observation-bearing adapter through a declared middleware topic, service or message, regardless of payload format.",
+            "key": "middleware_message",
+            "name": "Middleware messages"
+          },
+          {
+            "definition": "Affirmatively documented binding outside ALL named observation families, explicitly excluding middleware, managed live capture, managed archive, prepared dataset, direct media and direct sample data.",
+            "exclusion_criteria": "Exclude all named families, joint or alternative profiles, silence and unresolved binding evidence.",
+            "inclusion_criteria": "One complete singleton profile of this residual family, with positive evidence excluding every named family.",
+            "key": "other_documented_protocol",
+            "name": "Other documented observation binding"
+          },
+          {
+            "definition": "One empty binding profile.",
+            "exclusion_criteria": "Exclude any external observation binding, including managed archive retrieval and live capture, and unresolved contracts.",
+            "inclusion_criteria": "All supported modes rely on bundled or internally generated observations and neither require caller observations nor acquire live external observations.",
+            "key": "self_contained",
+            "name": "Self-contained observations"
+          },
+          {
+            "definition": "One profile containing at least two binding families.",
+            "exclusion_criteria": "Exclude diverse profiles, repeated roles of one family, and ancillary controls.",
+            "inclusion_criteria": "All supported sufficient modes normalize to the same set of at least two required observation-binding families, including any combination of managed and caller bindings.",
+            "key": "combined_protocols",
+            "name": "Joint observation bindings"
+          },
+          {
+            "definition": "Two or more distinct sufficient observation-binding profiles.",
+            "exclusion_criteria": "Exclude duplicates, differences only in ancillary controls and other entrypoints outside the stated boundary.",
+            "inclusion_criteria": "At least two supported sufficient modes normalize to different sets of observation-binding families. Files versus arrays qualify without any additional mode.",
+            "key": "multimode_protocol",
+            "name": "Alternative observation profiles"
+          },
+          {
+            "definition": "One profile with only component-managed live sensor acquisition.",
+            "exclusion_criteria": "Exclude caller-delivered streams, observations received at the public middleware boundary, internal recordings, joint profiles and multimode contracts.",
+            "inclusion_criteria": "The component explicitly obtains live observations through a sensor or capture service it manages. The caller can provide triggers, selectors or calibration but no observation payload for this mode.",
+            "key": "component_managed_capture",
+            "name": "Component-managed live capture"
+          },
+          {
+            "definition": "The component obtains prerecorded observations from an external archive it is responsible for accessing.",
+            "exclusion_criteria": "Exclude live sensors, bundled observations, public middleware observation input, caller-supplied media locators, and joint or alternative profiles.",
+            "inclusion_criteria": "The sole profile contains only managed retrieval from an external prerecorded archive, with no caller observation payload, media locator or dataset binding.",
+            "key": "component_managed_archive",
+            "name": "Component-managed external archive"
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. At the specified public inference or evaluation boundary, enumerate supported sufficient observation-binding profiles. Assign every required observation role to the first applicable family in this order. 1. Public middleware messages: the endpoint receives the observations or an observation-bearing adapter through its declared public middleware topic, service or message. This wins even if the payload contains image bytes, a stream or an adapter. 2. Component-managed live capture: the component opens and reads a live sensor, and the caller passes no frames. 3. Component-managed archive: the component fetches externally stored prerecorded observations using an archive configured or selected by the component. A trigger, key or lookup date can be control metadata; a caller-supplied media path, media URL, stream or dataset binding is instead a caller observation binding. 4. Prepared dataset: the public contract requires a named dataset, split, dataset organization or adapter, including one backed by image files or tensors. 5. Direct media: the caller supplies media as files, URLs or an ongoing frame stream, including streams backed by memory. 6. Direct in-memory sample data: the caller directly supplies finite per-sample arrays, tensors, bytes or image objects outside a stream. 7. Other positively documented observation binding outside these named families, regardless of who obtains the observations. Bundled or internally generated observations add no external binding. Ignore hidden transports, internal conversions, device locators, triggers, calibration and other controls. Represent each supported sufficient mode by its set of required observation-binding families, collapsing duplicate sets. Two or more distinct sets always mean multimode, including file or array alternatives with no live or self-contained mode. A single fully documented set is self-contained if empty, the named or residual family if size one, or joint if size two or more. Leave unresolved only when missing or conflicting evidence could change the assignment. Enumerate ONLY profiles proven to produce this selected output bundle in this regime. Evaluation-only metrics endpoints are not inference records. Do not include bindings for another localization mode. File/array alternatives remain multimode only when both produce this same bundle.",
+        "dimension_name": "inference_observation_binding",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false,
+        "binding_role_priority": [
+          "middleware_message",
+          "component_managed_capture",
+          "component_managed_archive",
+          "prepared_dataset",
+          "direct_media",
+          "direct_sample_data",
+          "other_documented_protocol"
+        ]
+      },
+      "children": [
+        "root/object_detection/camera_only/localization_2d/prepared_dataset",
+        "root/object_detection/camera_only/localization_2d/direct_media",
+        "root/object_detection/camera_only/localization_2d/direct_sample_data",
+        "root/object_detection/camera_only/localization_2d/middleware_message",
+        "root/object_detection/camera_only/localization_2d/other_documented_protocol",
+        "root/object_detection/camera_only/localization_2d/self_contained",
+        "root/object_detection/camera_only/localization_2d/combined_protocols",
+        "root/object_detection/camera_only/localization_2d/multimode_protocol",
+        "root/object_detection/camera_only/localization_2d/component_managed_capture",
+        "root/object_detection/camera_only/localization_2d/component_managed_archive"
+      ],
+      "definition_source_version": 7,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "passed_node_mece",
+        "source_version": 7,
+        "rationale": "Apply ordered precedence at the public observation boundary; group modes by their required binding families. Preserve exact input, decoding, calibration and deployment contracts for Leaf checks."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/object_detection/camera_only/localization_2d/prepared_dataset": {
+      "id": "root/object_detection/camera_only/localization_2d/prepared_dataset",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_2d/direct_media": {
+      "id": "root/object_detection/camera_only/localization_2d/direct_media",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_2d/direct_sample_data": {
+      "id": "root/object_detection/camera_only/localization_2d/direct_sample_data",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_2d/middleware_message": {
+      "id": "root/object_detection/camera_only/localization_2d/middleware_message",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_2d/other_documented_protocol": {
+      "id": "root/object_detection/camera_only/localization_2d/other_documented_protocol",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_2d/self_contained": {
+      "id": "root/object_detection/camera_only/localization_2d/self_contained",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_2d/combined_protocols": {
+      "id": "root/object_detection/camera_only/localization_2d/combined_protocols",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_2d/multimode_protocol": {
+      "id": "root/object_detection/camera_only/localization_2d/multimode_protocol",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_2d/component_managed_capture": {
+      "id": "root/object_detection/camera_only/localization_2d/component_managed_capture",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_2d/component_managed_archive": {
+      "id": "root/object_detection/camera_only/localization_2d/component_managed_archive",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_3d": {
+      "id": "root/object_detection/camera_only/localization_3d",
+      "design": {
+        "categories": [
+          {
+            "definition": "The published non-middleware boundary requires a named dataset, split, dataset organization or adapter.",
+            "exclusion_criteria": "Exclude multiple distinct profiles, a joint profile, and unverified or internal-only representations.",
+            "inclusion_criteria": "The sole profile contains only this family. The published non-middleware boundary requires a named dataset, split, dataset organization or adapter.",
+            "key": "prepared_dataset",
+            "name": "Prepared dataset adapter"
+          },
+          {
+            "definition": "At the non-middleware boundary the caller supplies files, media URLs, or ongoing streams of observations, including streams backed by memory, without a required dataset binding.",
+            "exclusion_criteria": "Exclude multiple distinct profiles, a joint profile, and unverified or internal-only representations.",
+            "inclusion_criteria": "The sole profile contains only this family. At the non-middleware boundary the caller supplies files, media URLs, or ongoing streams of observations, including streams backed by memory, without a required dataset binding.",
+            "key": "direct_media",
+            "name": "Direct sensor media"
+          },
+          {
+            "definition": "At the non-middleware boundary the caller supplies finite in-memory per-sample observation payloads, outside any required dataset or ongoing stream.",
+            "exclusion_criteria": "Exclude multiple distinct profiles, a joint profile, and unverified or internal-only representations.",
+            "inclusion_criteria": "The sole profile contains only this family. At the non-middleware boundary the caller supplies finite in-memory per-sample observation payloads, outside any required dataset or ongoing stream.",
+            "key": "direct_sample_data",
+            "name": "Direct in-memory sample data"
+          },
+          {
+            "definition": "The specified public endpoint receives observations or an observation-bearing adapter through a declared middleware topic, service or message, regardless of payload format.",
+            "exclusion_criteria": "Exclude multiple distinct profiles, a joint profile, and unverified or internal-only representations.",
+            "inclusion_criteria": "The sole profile contains only this family. The specified public endpoint receives observations or an observation-bearing adapter through a declared middleware topic, service or message, regardless of payload format.",
+            "key": "middleware_message",
+            "name": "Middleware messages"
+          },
+          {
+            "definition": "Affirmatively documented binding outside ALL named observation families, explicitly excluding middleware, managed live capture, managed archive, prepared dataset, direct media and direct sample data.",
+            "exclusion_criteria": "Exclude all named families, joint or alternative profiles, silence and unresolved binding evidence.",
+            "inclusion_criteria": "One complete singleton profile of this residual family, with positive evidence excluding every named family.",
+            "key": "other_documented_protocol",
+            "name": "Other documented observation binding"
+          },
+          {
+            "definition": "One empty binding profile.",
+            "exclusion_criteria": "Exclude any external observation binding, including managed archive retrieval and live capture, and unresolved contracts.",
+            "inclusion_criteria": "All supported modes rely on bundled or internally generated observations and neither require caller observations nor acquire live external observations.",
+            "key": "self_contained",
+            "name": "Self-contained observations"
+          },
+          {
+            "definition": "One profile containing at least two binding families.",
+            "exclusion_criteria": "Exclude diverse profiles, repeated roles of one family, and ancillary controls.",
+            "inclusion_criteria": "All supported sufficient modes normalize to the same set of at least two required observation-binding families, including any combination of managed and caller bindings.",
+            "key": "combined_protocols",
+            "name": "Joint observation bindings"
+          },
+          {
+            "definition": "Two or more distinct sufficient observation-binding profiles.",
+            "exclusion_criteria": "Exclude duplicates, differences only in ancillary controls and other entrypoints outside the stated boundary.",
+            "inclusion_criteria": "At least two supported sufficient modes normalize to different sets of observation-binding families. Files versus arrays qualify without any additional mode.",
+            "key": "multimode_protocol",
+            "name": "Alternative observation profiles"
+          },
+          {
+            "definition": "One profile with only component-managed live sensor acquisition.",
+            "exclusion_criteria": "Exclude caller-delivered streams, observations received at the public middleware boundary, internal recordings, joint profiles and multimode contracts.",
+            "inclusion_criteria": "The component explicitly obtains live observations through a sensor or capture service it manages. The caller can provide triggers, selectors or calibration but no observation payload for this mode.",
+            "key": "component_managed_capture",
+            "name": "Component-managed live capture"
+          },
+          {
+            "definition": "The component obtains prerecorded observations from an external archive it is responsible for accessing.",
+            "exclusion_criteria": "Exclude live sensors, bundled observations, public middleware observation input, caller-supplied media locators, and joint or alternative profiles.",
+            "inclusion_criteria": "The sole profile contains only managed retrieval from an external prerecorded archive, with no caller observation payload, media locator or dataset binding.",
+            "key": "component_managed_archive",
+            "name": "Component-managed external archive"
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. At the specified public inference or evaluation boundary, enumerate supported sufficient observation-binding profiles. Assign every required observation role to the first applicable family in this order. 1. Public middleware messages: the endpoint receives the observations or an observation-bearing adapter through its declared public middleware topic, service or message. This wins even if the payload contains image bytes, a stream or an adapter. 2. Component-managed live capture: the component opens and reads a live sensor, and the caller passes no frames. 3. Component-managed archive: the component fetches externally stored prerecorded observations using an archive configured or selected by the component. A trigger, key or lookup date can be control metadata; a caller-supplied media path, media URL, stream or dataset binding is instead a caller observation binding. 4. Prepared dataset: the public contract requires a named dataset, split, dataset organization or adapter, including one backed by image files or tensors. 5. Direct media: the caller supplies media as files, URLs or an ongoing frame stream, including streams backed by memory. 6. Direct in-memory sample data: the caller directly supplies finite per-sample arrays, tensors, bytes or image objects outside a stream. 7. Other positively documented observation binding outside these named families, regardless of who obtains the observations. Bundled or internally generated observations add no external binding. Ignore hidden transports, internal conversions, device locators, triggers, calibration and other controls. Represent each supported sufficient mode by its set of required observation-binding families, collapsing duplicate sets. Two or more distinct sets always mean multimode, including file or array alternatives with no live or self-contained mode. A single fully documented set is self-contained if empty, the named or residual family if size one, or joint if size two or more. Leave unresolved only when missing or conflicting evidence could change the assignment. Enumerate ONLY profiles proven to produce this selected output bundle in this regime. Evaluation-only metrics endpoints are not inference records. Do not include bindings for another localization mode. File/array alternatives remain multimode only when both produce this same bundle.",
+        "dimension_name": "inference_observation_binding",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false,
+        "binding_role_priority": [
+          "middleware_message",
+          "component_managed_capture",
+          "component_managed_archive",
+          "prepared_dataset",
+          "direct_media",
+          "direct_sample_data",
+          "other_documented_protocol"
+        ]
+      },
+      "children": [
+        "root/object_detection/camera_only/localization_3d/prepared_dataset",
+        "root/object_detection/camera_only/localization_3d/direct_media",
+        "root/object_detection/camera_only/localization_3d/direct_sample_data",
+        "root/object_detection/camera_only/localization_3d/middleware_message",
+        "root/object_detection/camera_only/localization_3d/other_documented_protocol",
+        "root/object_detection/camera_only/localization_3d/self_contained",
+        "root/object_detection/camera_only/localization_3d/combined_protocols",
+        "root/object_detection/camera_only/localization_3d/multimode_protocol",
+        "root/object_detection/camera_only/localization_3d/component_managed_capture",
+        "root/object_detection/camera_only/localization_3d/component_managed_archive"
+      ],
+      "definition_source_version": 7,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "passed_node_mece",
+        "source_version": 7,
+        "rationale": "Apply ordered precedence at the public observation boundary; group modes by their required binding families. Preserve exact input, decoding, calibration and deployment contracts for Leaf checks."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/object_detection/camera_only/localization_3d/prepared_dataset": {
+      "id": "root/object_detection/camera_only/localization_3d/prepared_dataset",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_3d/direct_media": {
+      "id": "root/object_detection/camera_only/localization_3d/direct_media",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_3d/direct_sample_data": {
+      "id": "root/object_detection/camera_only/localization_3d/direct_sample_data",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_3d/middleware_message": {
+      "id": "root/object_detection/camera_only/localization_3d/middleware_message",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_3d/other_documented_protocol": {
+      "id": "root/object_detection/camera_only/localization_3d/other_documented_protocol",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_3d/self_contained": {
+      "id": "root/object_detection/camera_only/localization_3d/self_contained",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_3d/combined_protocols": {
+      "id": "root/object_detection/camera_only/localization_3d/combined_protocols",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_3d/multimode_protocol": {
+      "id": "root/object_detection/camera_only/localization_3d/multimode_protocol",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_3d/component_managed_capture": {
+      "id": "root/object_detection/camera_only/localization_3d/component_managed_capture",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/camera_only/localization_3d/component_managed_archive": {
+      "id": "root/object_detection/camera_only/localization_3d/component_managed_archive",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/lidar_only": {
+      "id": "root/object_detection/lidar_only",
+      "design": {
+        "categories": [
+          {
+            "key": "has_3d_boxes",
+            "name": "Contains primary 3D bounding boxes",
+            "definition": "The selected primary output bundle contains at least one 3D object bounding-box product, with or without other products.",
+            "inclusion_criteria": "Affirmative evidence of primary 3D boxes in this bundle.",
+            "exclusion_criteria": "Exclude fully proven absence of primary 3D boxes and unknown output geometry."
+          },
+          {
+            "key": "no_3d_boxes",
+            "name": "Other detection localization outputs",
+            "definition": "The complete primary detection output bundle is known and contains no 3D bounding boxes.",
+            "inclusion_criteria": "Positive complete output evidence, e.g. only BEV centers, 3D centroids or 2D boxes.",
+            "exclusion_criteria": "Exclude any primary 3D boxes, unknown geometry and unsupported claims of absence."
+          }
+        ],
+        "dimension_name": "primary_3d_box_presence",
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. Partition by whether the selected primary output bundle contains 3D object boxes. With positively known presence choose has_3d_boxes. With a complete known bundle and proven absence choose no_3d_boxes. Unknown or contradictory geometry stays unresolved at this node, never in no_3d_boxes.",
+        "rationale": "Adds explicit non-box detection coverage before the coordinate-contract split.",
+        "terminal": false
+      },
+      "children": [
+        "root/object_detection/lidar_only/has_3d_boxes",
+        "root/object_detection/lidar_only/no_3d_boxes"
+      ],
+      "scope_contract_ref": "record_scope_contract",
+      "status": "new_split_pending_validation"
+    },
+    "root/object_detection/radar_only": {
+      "id": "root/object_detection/radar_only",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_detection/camera_and_lidar": {
+      "id": "root/object_detection/camera_and_lidar",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_detection/camera_and_radar": {
+      "id": "root/object_detection/camera_and_radar",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_detection/lidar_and_radar": {
+      "id": "root/object_detection/lidar_and_radar",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_detection/camera_lidar_and_radar": {
+      "id": "root/object_detection/camera_lidar_and_radar",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/object_detection/other_documented_set": {
+      "id": "root/object_detection/other_documented_set",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/adaptive_sensor_contract": {
+      "id": "root/object_detection/adaptive_sensor_contract",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/multitask_perception": {
+      "id": "root/multitask_perception",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/other_documented_perception_function": {
+      "id": "root/other_documented_perception_function",
+      "design": null,
+      "children": [],
+      "definition_source_version": 2,
+      "status": "baseline_structure"
+    },
+    "root/segmentation/camera_only/other_documented_objective_set": {
+      "id": "root/segmentation/camera_only/other_documented_objective_set",
+      "design": null,
+      "children": [],
+      "status": "new_category_unvalidated"
+    },
+    "root/object_detection/lidar_only/has_3d_boxes/mixed_frame_availability": {
+      "id": "root/object_detection/lidar_only/has_3d_boxes/mixed_frame_availability",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/lidar_only/has_3d_boxes/concurrent_output_frames": {
+      "id": "root/object_detection/lidar_only/has_3d_boxes/concurrent_output_frames",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/lidar_only/has_3d_boxes/selectable_output_frame": {
+      "id": "root/object_detection/lidar_only/has_3d_boxes/selectable_output_frame",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/lidar_only/has_3d_boxes/lidar_frame": {
+      "id": "root/object_detection/lidar_only/has_3d_boxes/lidar_frame",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/lidar_only/has_3d_boxes/camera_frame": {
+      "id": "root/object_detection/lidar_only/has_3d_boxes/camera_frame",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/lidar_only/has_3d_boxes/shared_lidar_camera_frame": {
+      "id": "root/object_detection/lidar_only/has_3d_boxes/shared_lidar_camera_frame",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/lidar_only/has_3d_boxes/other_fixed_frame": {
+      "id": "root/object_detection/lidar_only/has_3d_boxes/other_fixed_frame",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/lidar_only/has_3d_boxes/incoming_message_frame": {
+      "id": "root/object_detection/lidar_only/has_3d_boxes/incoming_message_frame",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/lidar_only/has_3d_boxes/other_documented_frame_rule": {
+      "id": "root/object_detection/lidar_only/has_3d_boxes/other_documented_frame_rule",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/lidar_only/has_3d_boxes/frame_not_provided": {
+      "id": "root/object_detection/lidar_only/has_3d_boxes/frame_not_provided",
+      "design": null,
+      "children": [],
+      "definition_source_version": null,
+      "status": "category_only"
+    },
+    "root/object_detection/lidar_only/has_3d_boxes": {
+      "id": "root/object_detection/lidar_only/has_3d_boxes",
+      "design": {
+        "categories": [
+          {
+            "definition": "A documented supported emission contains framed and explicitly unreferenced 3D box versions.",
+            "exclusion_criteria": "Exclude between-emission variation without coexistence, and undocumented or missing frame tags where another contract rule recovers the frame.",
+            "inclusion_criteria": "At least one version has a recoverable frame and at least one version, for a different box or for another representation, has explicitly no recoverable frame in the same emission.",
+            "key": "mixed_frame_availability",
+            "name": "Concurrent mixed reference availability"
+          },
+          {
+            "definition": "One supported emission exposes the same box in at least two distinct documented frames.",
+            "exclusion_criteria": "Exclude duplicate aliases, different boxes, point/box visualizations and internal transformations. Exclude contracts with documented mixed reference availability in the same emission.",
+            "inclusion_criteria": "Both coordinate versions are delivered at the boundary, even if supported concurrency is optional.",
+            "key": "concurrent_output_frames",
+            "name": "Concurrent coordinate versions"
+          },
+          {
+            "definition": "The caller can select a frame rule and at most one coordinate version of a box is emitted.",
+            "exclusion_criteria": "Exclude concurrent output, label-only changes and internal conversions. Exclude contracts with documented mixed reference availability in the same emission.",
+            "inclusion_criteria": "A documented setting changes the actual emitted coordinates or frame rule. An explicit choice between a recoverable-frame-only and an explicitly unreferenced-only output mode qualifies.",
+            "key": "selectable_output_frame",
+            "name": "Caller-selectable frame"
+          },
+          {
+            "definition": "One fixed reference whose documented role is LiDAR, without a co-declared camera role.",
+            "exclusion_criteria": "Exclude shared roles, selectable/concurrent, and non-fixed rules. Exclude contracts with documented mixed reference availability in the same emission.",
+            "inclusion_criteria": "The emitted boxes are anchored to an explicitly identified fixed LiDAR reference only.",
+            "key": "lidar_frame",
+            "name": "LiDAR reference only"
+          },
+          {
+            "definition": "One fixed reference whose documented role is camera, without a co-declared LiDAR role.",
+            "exclusion_criteria": "Exclude shared roles, selectable/concurrent, and non-fixed rules. Exclude contracts with documented mixed reference availability in the same emission.",
+            "inclusion_criteria": "The emitted boxes are anchored to an explicitly identified fixed camera reference only.",
+            "key": "camera_frame",
+            "name": "Camera reference only"
+          },
+          {
+            "definition": "One fixed canonical reference explicitly declared both LiDAR and camera reference.",
+            "exclusion_criteria": "Exclude known distinct frames, and mere transformability. Exclude contracts with documented mixed reference availability in the same emission.",
+            "inclusion_criteria": "Positive evidence of equivalence of both roles for the actual emitted coordinates.",
+            "key": "shared_lidar_camera_frame",
+            "name": "Shared LiDAR and camera reference"
+          },
+          {
+            "definition": "One fixed canonical frame with neither LiDAR nor camera role declared.",
+            "exclusion_criteria": "Exclude declared LiDAR, camera or shared roles; missing evidence of fixed identity; and modes with priority above a fixed case.",
+            "inclusion_criteria": "The contract names or guarantees a single fixed coordinate reference outside the declared LiDAR and camera roles, including an explicitly role-neutral or opaque canonical fixed reference.",
+            "key": "other_fixed_frame",
+            "name": "Other or role-neutral fixed reference"
+          },
+          {
+            "definition": "One rule anchors emitted boxes to a designated incoming message frame.",
+            "exclusion_criteria": "Exclude fixed guarantees, mere relabeling, and selectable/concurrent contracts. Exclude contracts with documented mixed reference availability in the same emission.",
+            "inclusion_criteria": "The inherited identity can vary with incoming messages, without option to choose a different output rule.",
+            "key": "incoming_message_frame",
+            "name": "Inherited message reference"
+          },
+          {
+            "definition": "A publicly specified rule outside the priority and single fixed/inherited/no-frame cases.",
+            "exclusion_criteria": "Exclude mixed emissions, distinct concurrent framed versions of the same box, selectable modes, single fixed/inherited contracts, all-unreferenced contracts and unknown rules.",
+            "inclusion_criteria": "Examples include references chosen automatically per box or an automatic condition selecting a wholly framed emission versus a wholly explicitly unreferenced one.",
+            "key": "other_documented_frame_rule",
+            "name": "Other documented coordinate rule"
+          },
+          {
+            "definition": "The interface explicitly guarantees no usable frame identity or recovery rule.",
+            "exclusion_criteria": "Exclude silence, conflicting evidence, and positive frame rules. Exclude contracts with documented mixed reference availability in the same emission.",
+            "inclusion_criteria": "Documented absence of a recoverable reference at the specified output boundary.",
+            "key": "frame_not_provided",
+            "name": "No recoverable reference by contract"
+          }
+        ],
+        "dimension_definition": "MANDATORY SCOPE: Classify only the capability_record identified by the global record_scope_contract, keeping exactly the same selected variant, entrypoint, inference boundary, regime and output contract throughout the path. References below to component, record, interface or supported modes refer ONLY to that scope. Separate entrypoints and modes with different objectives or outputs are separate records. Classify the documented 3D output coordinate contract at the named public emission boundary. A box version has a recoverable frame if emitted identifiers, fixed guarantees or contractual rules let the consumer recover its frame; a missing per-box label is compatible with a recoverable inherited or fixed frame. Explicitly unreferenced means the interface positively declares no recoverable frame for that version; do not infer this from silence or ambiguous fields. Evaluate the whole documented interface using these priority rules, choosing the first affirmative match. First: mixed if any supported emission includes at least one framed box version and at least one explicitly unreferenced box version. Second: concurrent if any supported emission delivers the same box in two distinct recoverable frames, after deduplicating aliases. Third: selectable if an explicit caller setting changes the coordinate rule or lets the caller choose a framed-only versus an explicitly unreferenced-only mode, with at most one version per box. Otherwise use the single-rule cases: always explicitly no recoverable frame; fixed canonical reference with declared LiDAR-only, camera-only, shared LiDAR/camera, or other/role-neutral signature; sole incoming-message inheritance; or a different positively documented coordinate rule, possibly condition-dependent or alternating between framed-only and explicitly unreferenced-only emissions. A canonical fixed identity with no declared sensor role belongs to the fixed residual. Use only descriptions of this output boundary, and leave unresolved when missing or conflicting evidence could change the winning category. All 3D box products in the selected bundle must be evaluated together; ignore non-box products for this frame dimension and retain them in the capability index. No frame rule may be borrowed across regimes.",
+        "dimension_name": "output_box_frame_contract",
+        "rationale": "Scope-normalized repair. Historical rationale and empirical claims are retained only in historical_validation, not evidence for this revision.",
+        "terminal": false
+      },
+      "children": [
+        "root/object_detection/lidar_only/has_3d_boxes/mixed_frame_availability",
+        "root/object_detection/lidar_only/has_3d_boxes/concurrent_output_frames",
+        "root/object_detection/lidar_only/has_3d_boxes/selectable_output_frame",
+        "root/object_detection/lidar_only/has_3d_boxes/lidar_frame",
+        "root/object_detection/lidar_only/has_3d_boxes/camera_frame",
+        "root/object_detection/lidar_only/has_3d_boxes/shared_lidar_camera_frame",
+        "root/object_detection/lidar_only/has_3d_boxes/other_fixed_frame",
+        "root/object_detection/lidar_only/has_3d_boxes/incoming_message_frame",
+        "root/object_detection/lidar_only/has_3d_boxes/other_documented_frame_rule",
+        "root/object_detection/lidar_only/has_3d_boxes/frame_not_provided"
+      ],
+      "definition_source_version": 6,
+      "status": "revised_pending_independent_validation",
+      "historical_validation": {
+        "status": "passed_node_mece",
+        "source_version": 6,
+        "rationale": "The same emission is the unit for coexistence. Mixed framed and explicitly unreferenced versions take priority over other output behaviors. Distinguish known non-provision from unknowable documentation. Retain exact per-detection rules, transforms, flag meanings and validity conditions for substitution."
+      },
+      "scope_contract_ref": "record_scope_contract"
+    },
+    "root/object_detection/lidar_only/no_3d_boxes": {
+      "id": "root/object_detection/lidar_only/no_3d_boxes",
+      "design": null,
+      "children": [],
+      "status": "new_category_unvalidated"
+    }
+  },
+  "source_sha256": {
+    "taxonomy/perception-mcpacific-v2/run/taxonomy.json": "18866fb7cf79c6d33e9630b7d30582590a929c3d6fbc9da37e4f3b97f2b5ecac",
+    "taxonomy/perception-mcpacific-v4/run/candidate_node_patch.json": "62e7150e9d4abc39d3898486d7b9293e1f7c6b0f4f88b5153379f2214e6ac6a5",
+    "taxonomy/perception-mcpacific-v5/run/candidate_node_patch.json": "fb55df6bc4396d4b15915201e42dec18bfa12717f1720450e25ef1b6d507d82a",
+    "taxonomy/perception-mcpacific-v6/run/candidate_node_patch.json": "4c6a382266e66e1dbcb437341a07a95d4a5f5cd99ba17288c93e49519db6c2a8",
+    "taxonomy/perception-mcpacific-v7/run/candidate_node_patch.json": "add1285141320387ab2c48b819f55b3241cd6a83bfc47ea9e7c30c0b20109296"
+  },
+  "corpus_routing_status": "not_remapped_to_capability_records",
+  "integrated_end_to_end_validation": "not_run",
+  "next_level_splits": "proposed_not_included",
+  "record_scope_contract": {
+    "unit": "capability_record",
+    "identity_fields": [
+      "component_id",
+      "release_revision",
+      "variant_id",
+      "entrypoint",
+      "boundary_kind",
+      "regime_id",
+      "output_contract_id"
+    ],
+    "rule": "One selected release variant, public entrypoint, inference boundary and operating regime throughout every path. No node may expand the record back to the component or borrow facts from another entrypoint/regime/output contract.",
+    "normalization": "Split separate variants and entrypoints. Split selectable modes whenever their primary objectives, output geometry, sensor-condition relation or output contract differ. Keep alternative observation bindings together only when each is independently sufficient for this same selected output contract and regime. Keep simultaneous outputs as one bundle with a joint_delivery identifier. Do not split genuinely runtime-adaptive sensing into a claim of unconditional fixed sensing; retain condition-to-minimal-sensor-set relations within its selected adaptive regime.",
+    "evidence": "Every fact must reference source revision and locator and the same scope. Unknown selectors must remain scope_unresolved. Missing evidence must not create variants or Cartesian combinations.",
+    "query_semantics": "Query supported capabilities through evidence-backed capability index across ALL branches, then deduplicate component IDs. Root primary paths are navigation, not exhaustive feature indexes. Never infer file-to-3D support by joining unrelated modes.",
+    "replacement": "Same-leaf membership is neither sufficient nor necessary for directional substitutability. Validate exact input, sensor instances, calibration, output semantics/frames/units, timing/state and deployment; classify direct/adapter_verified/incompatible/unknown separately from runtime execution.",
+    "parameterization_rule": "An explicit parameterized output schema remains one output contract if its task, product types, sensor-condition relation and observation-to-output sufficiency relation are unchanged: e.g. target_frame selects coordinates under the same schema, even when one value explicitly declares no recoverable frame. Preserve parameter-to-frame guarantees in that contract. Switching box versus no-box products, task/objective or geometry/dimensionality requires separate regimes. Multiple invocation surface types are legal only for one explicitly declared public composite endpoint contract, not a collection of separately callable entrypoints. If equivalence or the parameter relation is unproven, do not merge."
+  },
+  "baseline_sha256": "520d27a6658c38496f7311e24ca652a8d51144ec767216cedcb3b8c24b0b8773",
+  "routing_outcomes": {
+    "assigned": "unique evidenced child",
+    "insufficient_evidence": "a missing fact could change child",
+    "conflicting_evidence": "same-scope sources conflict",
+    "scope_unresolved": "variant/entrypoint/regime/output bundle cannot be selected",
+    "not_applicable": "known outside a split domain; never equate with missing evidence",
+    "out_of_scope": "known outside the research admission domain"
+  },
+  "migration": {
+    "do_not_relabel_old_assignments": true,
+    "old_to_new_node_paths": {
+      "root/object_detection/lidar_only/mixed_frame_availability": "root/object_detection/lidar_only/has_3d_boxes/mixed_frame_availability",
+      "root/object_detection/lidar_only/concurrent_output_frames": "root/object_detection/lidar_only/has_3d_boxes/concurrent_output_frames",
+      "root/object_detection/lidar_only/selectable_output_frame": "root/object_detection/lidar_only/has_3d_boxes/selectable_output_frame",
+      "root/object_detection/lidar_only/lidar_frame": "root/object_detection/lidar_only/has_3d_boxes/lidar_frame",
+      "root/object_detection/lidar_only/camera_frame": "root/object_detection/lidar_only/has_3d_boxes/camera_frame",
+      "root/object_detection/lidar_only/shared_lidar_camera_frame": "root/object_detection/lidar_only/has_3d_boxes/shared_lidar_camera_frame",
+      "root/object_detection/lidar_only/other_fixed_frame": "root/object_detection/lidar_only/has_3d_boxes/other_fixed_frame",
+      "root/object_detection/lidar_only/incoming_message_frame": "root/object_detection/lidar_only/has_3d_boxes/incoming_message_frame",
+      "root/object_detection/lidar_only/other_documented_frame_rule": "root/object_detection/lidar_only/has_3d_boxes/other_documented_frame_rule",
+      "root/object_detection/lidar_only/frame_not_provided": "root/object_detection/lidar_only/has_3d_boxes/frame_not_provided"
+    },
+    "capability_count": "not_measured",
+    "component_count_frozen": 3059,
+    "rule": "Capability records are subordinate evidence-backed units, never count them as additional components. Frozen corpus unchanged."
+  }
+}

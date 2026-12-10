@@ -1,0 +1,14 @@
+[
+ {"id":"Q01","scenario":"Dashcam frames in memory","must":{"task":"object_detection","sensors":["camera"],"dimension":"2d","input_binding":"direct_sample_data"},"preferred_candidate":"checkpoint-io-0016f0354e91dc9b"},
+ {"id":"Q02","scenario":"Offline road images supplied as files","must":{"task":"object_detection","sensors":["camera"],"dimension":"2d","input_binding":"direct_media"}},
+ {"id":"Q03","scenario":"Monocular 3D detector accepting image arrays","must":{"task":"object_detection","sensors":["camera"],"dimension":"3d","input_binding":"direct_sample_data"}},
+ {"id":"Q04","scenario":"LiDAR-only detection returning 3D boxes","must":{"task":"object_detection","sensors":["lidar"],"dimension":"3d"},"preferred_candidate":"autoware-centerpoint-base"},
+ {"id":"Q05","scenario":"3D detection jointly requiring camera and LiDAR","must":{"task":"object_detection","sensors":["camera","lidar"],"dimension":"3d"},"preferred_candidate":"ngc-bevfusion-bevfusion-1-0"},
+ {"id":"Q06","scenario":"Camera lane detection on caller-supplied image files","must":{"task":"lane_detection","sensors":["camera"],"input_binding":"direct_media"},"preferred_candidate":"mmlanedet-ff20d23b238b3a"},
+ {"id":"Q07","scenario":"Camera road scene segmentation using in-memory arrays","must":{"task":"segmentation","sensors":["camera"],"input_binding":"direct_sample_data"},"preferred_candidate":"hf-adapter-00fb2b662e947c"},
+ {"id":"Q08","scenario":"Camera tracking with persistent 2D track identities","must":{"task":"object_tracking","sensors":["camera"],"dimension":"2d"},"preferred_candidate":"mmtrack-bytetrack-yolox-x-crowdhuman-mot17-private-half-a75e10634c"},
+ {"id":"Q09","scenario":"Camera occupancy estimation retaining caller-visible outputs","must":{"task":"occupancy_estimation","sensors":["camera"]}},
+ {"id":"Q10","scenario":"Camera 2D detector packaged as ONNX","must":{"task":"object_detection","sensors":["camera"],"dimension":"2d","model_format":"onnx"}},
+ {"id":"Q11","scenario":"Camera 2D detector using TensorRT on Jetson Orin at no more than 20ms","must":{"task":"object_detection","sensors":["camera"],"dimension":"2d","platform":"tensorrt","hardware":"jetson orin","max_latency_ms":20},"latency_context":{"hardware":"jetson orin","input_shape":"640x640","batch_size":1,"precision":"fp16","backend":"tensorrt"}},
+ {"id":"Q12","scenario":"Camera-based local map perception","must":{"task":"local_map_perception","sensors":["camera"]}}
+]

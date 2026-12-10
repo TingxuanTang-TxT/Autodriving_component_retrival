@@ -1,0 +1,497 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "required": [
+        "public_access_checks"
+      ]
+    },
+    {
+      "required": [
+        "weight_access"
+      ]
+    },
+    {
+      "required": [
+        "weight_access_evidence"
+      ]
+    }
+  ],
+  "properties": {
+    "binary_access_probe": {
+      "const": "passed"
+    },
+    "checkpoint_runtime_tested": {
+      "type": "boolean"
+    },
+    "component_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "config": {
+      "oneOf": [
+        {
+          "properties": {
+            "sources": {
+              "items": {
+                "format": "uri",
+                "pattern": "^https://",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "status": {
+              "const": "documented"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "object",
+                "array",
+                "boolean"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "value",
+            "sources"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "sources": {
+              "type": "array"
+            },
+            "status": {
+              "enum": [
+                "unknown",
+                "inferred",
+                "not_applicable"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "status",
+            "value",
+            "sources"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "dataset": {
+      "oneOf": [
+        {
+          "properties": {
+            "sources": {
+              "items": {
+                "format": "uri",
+                "pattern": "^https://",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "status": {
+              "const": "documented"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "object",
+                "array",
+                "boolean"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "value",
+            "sources"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "sources": {
+              "type": "array"
+            },
+            "status": {
+              "enum": [
+                "unknown",
+                "inferred",
+                "not_applicable"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "status",
+            "value",
+            "sources"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "entrypoint": {
+      "properties": {
+        "sources": {
+          "items": {
+            "format": "uri",
+            "pattern": "^https://",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "status": {
+          "const": "documented"
+        },
+        "value": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "value",
+        "sources"
+      ],
+      "type": "object"
+    },
+    "family_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "input_contract": {
+      "oneOf": [
+        {
+          "properties": {
+            "sources": {
+              "items": {
+                "format": "uri",
+                "pattern": "^https://",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "status": {
+              "const": "documented"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "object",
+                "array",
+                "boolean"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "value",
+            "sources"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "sources": {
+              "type": "array"
+            },
+            "status": {
+              "enum": [
+                "unknown",
+                "inferred",
+                "not_applicable"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "status",
+            "value",
+            "sources"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "name": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "normalized_family_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "output_contract": {
+      "oneOf": [
+        {
+          "properties": {
+            "sources": {
+              "items": {
+                "format": "uri",
+                "pattern": "^https://",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "status": {
+              "const": "documented"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "object",
+                "array",
+                "boolean"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "value",
+            "sources"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "sources": {
+              "type": "array"
+            },
+            "status": {
+              "enum": [
+                "unknown",
+                "inferred",
+                "not_applicable"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "status",
+            "value",
+            "sources"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "public_access_checks": {
+      "items": {
+        "properties": {
+          "passed": {
+            "const": true
+          },
+          "prefix_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "size": {
+            "minimum": 128,
+            "type": "integer"
+          },
+          "url": {
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "passed",
+          "size",
+          "prefix_sha256"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "repository": {
+      "format": "uri",
+      "pattern": "^https://",
+      "type": "string"
+    },
+    "source_revision": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "target_latency": {
+      "oneOf": [
+        {
+          "properties": {
+            "sources": {
+              "items": {
+                "format": "uri",
+                "pattern": "^https://",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "status": {
+              "const": "documented"
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "object",
+                "array",
+                "boolean"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "value",
+            "sources"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "sources": {
+              "type": "array"
+            },
+            "status": {
+              "enum": [
+                "unknown",
+                "inferred",
+                "not_applicable"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "status",
+            "value",
+            "sources"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "task": {
+      "enum": [
+        "2d_object_detection",
+        "3d_object_detection",
+        "2d_tracking",
+        "3d_tracking",
+        "object_tracking",
+        "lane_detection",
+        "semantic_segmentation",
+        "instance_segmentation",
+        "panoptic_segmentation",
+        "moving_object_segmentation",
+        "image_segmentation",
+        "multitask_road_perception",
+        "vectorized_map_perception"
+      ]
+    },
+    "weight_access": {
+      "properties": {
+        "status": {
+          "const": "binary_response"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    },
+    "weight_access_evidence": {
+      "minItems": 1,
+      "type": "array"
+    },
+    "weight_bytes": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "weight_check_method": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "weights": {
+      "properties": {
+        "sources": {
+          "items": {
+            "format": "uri",
+            "pattern": "^https://",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "status": {
+          "const": "documented"
+        },
+        "value": {
+          "items": {
+            "format": "uri",
+            "pattern": "^https://",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "status",
+        "value",
+        "sources"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "component_id",
+    "name",
+    "family_id",
+    "normalized_family_id",
+    "task",
+    "repository",
+    "source_revision",
+    "weights",
+    "entrypoint",
+    "binary_access_probe",
+    "weight_check_method",
+    "checkpoint_runtime_tested",
+    "config",
+    "input_contract",
+    "output_contract",
+    "dataset",
+    "target_latency"
+  ],
+  "title": "Autonomous-driving perception component with public weights",
+  "type": "object"
+}
