@@ -8,12 +8,6 @@
 | [`multiagent/`](multiagent/) | Designer, Classifier, Refiner, MECE Validator, Leaf Validator, and the construction and validation workflows |
 | [`experiments/`](experiments/) | RQ1 reranker, shared retrieval code, and the joint RQ1 and RQ2 evaluation scripts |
 
-## Research questions
-
-- **RQ1.** How effectively can taxonomy-based retrieval identify components satisfying deployment requirements compared with keyword-based retrieval?
-- **RQ2.** Can taxonomy help identify valid substitute components when a preferred component is unavailable or incompatible?
-
-RQ1 uses BM25 as the keyword baseline and also compares pure LSA, Taxonomy+LSA, and constraint-aware reranking. RQ2 evaluates simulated unavailability by removing a verified preferred component and checking candidates against the original deployment requirements.
 
 ## Rebuild the taxonomy
 
