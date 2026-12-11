@@ -1,18 +1,25 @@
+import argparse
 import json
 import sys
 from pathlib import Path
 root = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(root/'experiments/rq1-optimization-20261206'))
+sys.path.insert(0, str(root/'experiments/rq1'))
 import rq1_rank as old
 
-here = Path(__file__).resolve().parent
-snapshot = root/'releases/experiment-20261205-9e5a36c11474'
+parser = argparse.ArgumentParser(description='Generate RQ1 rankings and RQ2 fixed-anchor replacements.')
+parser.add_argument('--bundle', type=Path, required=True, help='Extracted report evaluation archive')
+parser.add_argument('--output-dir', type=Path, default=root/'runs/evaluation')
+args = parser.parse_args()
+bundle = args.bundle.resolve()
+output_dir = args.output_dir.resolve()
+query_path = root/'data/processed/evaluation_queries.json'
+snapshot = bundle/'releases/experiment-20261205-9e5a36c11474'
 r = old.pilot.Retriever(snapshot)
 pool = old.read(snapshot/'source_pool.json')
 signals = {row['component_id']:old.source_signals(row,pool) for row in r.records}
 docs = list(old.pilot.raw_documents(r.records))
 records = {c['component_id']:c for c in r.records}
-scenarios = old.read(here/'queries.json')
+scenarios = old.read(query_path)
 rq1, rq2, blind = [], [], []
 for s in scenarios:
     q = {k:s[k] for k in ('text','must')}
@@ -43,13 +50,13 @@ for s in scenarios:
                           mandatory_constraints=s['must'],component_name=record['name'],family=record['family'],
                           selected_entrypoint=old.value(record,'selected_entrypoint'),weights=old.value(record,'weights'),
                           source_ids=record['evidence_source_ids']))
-old.write_rows(here/'rq1_rankings.jsonl',rq1)
-old.write_rows(here/'rq2_rankings.jsonl',rq2)
-old.write_rows(here/'blind_candidates.jsonl',blind)
-old.write(here/'run_manifest.json',{'snapshot':str(snapshot.relative_to(root)),'fingerprint':old.read(snapshot/'fingerprint.json'),
+old.write_rows(output_dir/'rq1_rankings.jsonl',rq1)
+old.write_rows(output_dir/'rq2_rankings.jsonl',rq2)
+old.write_rows(output_dir/'blind_candidates.jsonl',blind)
+old.write(output_dir/'run_manifest.json',{'snapshot':str(snapshot.relative_to(bundle)),'fingerprint':old.read(snapshot/'fingerprint.json'),
           'ranker_sha256':old.pilot.sha(Path(old.__file__).read_bytes()),
-          'retriever_sha256':old.pilot.sha((root/'pipelines/experiment_ready/retrieval.py').read_bytes()),
-          'pilot_sha256':old.pilot.sha(old.ENGINE.read_bytes()),'query_sha256':old.pilot.sha((here/'queries.json').read_bytes()),
+          'retriever_sha256':old.pilot.sha((root/'experiments/shared/retrieval.py').read_bytes()),
+          'pilot_sha256':old.pilot.sha(old.ENGINE.read_bytes()),'query_sha256':old.pilot.sha(query_path.read_bytes()),
           'audit_pointer_sha256':r.audit_pointer_sha256,'components':len(records),'queries':len(scenarios),
           'rq1_runs':len(rq1),'rq2_planned_runs':len(rq2),'blind_candidate_pairs':len(blind)})
 print(len(rq1),len(rq2),len(blind))

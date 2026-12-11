@@ -226,6 +226,7 @@ def assess(record,audit,q):
  return {'status':'fail' if any(c['status']=='fail' for c in checks) else 'unknown' if any(c['status']=='unknown' for c in checks) else 'pass','checks':checks}
 
 def llm_refine_route(snapshot,q,route,tax):
+ sys.path.insert(0,str(PROJECT/'multiagent/validation'))
  from validation import api_engine
  engine=api_engine();nodes=list(tax['nodes'])
  schema={'type':'object','properties':{'selected_nodes':{'type':'array','items':{'type':'string','enum':nodes}},'potential_nodes':{'type':'array','items':{'type':'string','enum':nodes}},'reason':{'type':'string'}},'required':['selected_nodes','potential_nodes','reason'],'additionalProperties':False}

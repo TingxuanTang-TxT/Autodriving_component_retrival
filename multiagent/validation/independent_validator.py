@@ -93,7 +93,7 @@ def prepare(project,mapping,batch_size):
             if cid in tasks:raise ValueError('Duplicate component')
             sources={k:req['input']['shared_source_evidence'][k] for k in r.get('evidence_source_ids',[])}
             tasks[cid]={'component_id':cid,'record':r,'classification':rows[cid],'sources':sources}
-    corpus=project/'corpus/perception-v1/components.jsonl';corpus_ids=[json.loads(l)['component_id'] for l in corpus.read_text().splitlines() if l.strip()]
+    corpus=project/'data/collected/perception-v1/components.jsonl';corpus_ids=[json.loads(l)['component_id'] for l in corpus.read_text().splitlines() if l.strip()]
     if len(tasks)!=3059 or len(corpus_ids)!=3059 or len(set(corpus_ids))!=3059 or set(tasks)!=set(corpus_ids):raise ValueError('Expected exact frozen 3059 IDs')
     source_hashes[str(corpus)]=sha(corpus.read_bytes());source_hashes[str(mapping/'taxonomy_for_classifier.json')]=sha((mapping/'taxonomy_for_classifier.json').read_bytes())
     manifest={'model':MODEL,'effort':'high','source_mapping':str(mapping),'source_hashes':source_hashes,'task_digest':sha(packed(tasks)),'taxonomy_digest':sha(packed(taxonomy)),'prompt_sha256':sha(PROMPT.encode()),'schema_sha256':sha(packed(schema(['ID'],list(taxonomy['nodes'])))),'code_sha256':sha(Path(__file__).read_bytes()),'batch_size':batch_size,'audit_kind':'same_model_separate_role_not_blind_not_human_gold'}

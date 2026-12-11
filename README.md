@@ -1,34 +1,42 @@
 # Autonomous-Driving Perception Component Retrieval and Substitution
 
-This repository contains the taxonomy construction agents, the final taxonomy, the 3,059 collected component records, and the RQ1/RQ2 experiment code from the project report.
-
-| Artifact | Location |
+| Directory | Contents |
 | --- | --- |
-| Designer, Classifier, Refiner, MECE Validator, and Leaf Validator | [Agent runner](taxonomy/perception-mcpacific-v2/code/run.py) and [role prompts](taxonomy/perception-mcpacific-v2/code/prompts.py) |
-| Later node refinement and review | [Node refinement and validation scripts](taxonomy/perception-mcpacific-v7/code/) and [independent node review](pipelines/experiment_ready/taxonomy_review.py) |
-| Final taxonomy used in the experiments | [JSON](releases/experiment-20261205-9e5a36c11474/taxonomy.json), [tree](releases/experiment-20261205-9e5a36c11474/taxonomy_tree.txt), and [freeze metadata](releases/experiment-20261205-9e5a36c11474/taxonomy_freeze.json) |
-| Frozen component corpus | [3,059 JSONL records](corpus/perception-v1/components.jsonl), [schema](corpus/perception-v1/component_schema.json), and [field coverage](corpus/perception-v1/evidence_coverage.json) |
-| RQ1 retrieval and RQ2 removal evaluation | [Protocol and scripts](experiments/rq-independent-20261206/), [ranker](experiments/rq1-optimization-20261206/rq1_rank.py), and [retrieval engine](pipelines/experiment_ready/retrieval.py) |
+| [`data/collected/`](data/collected/) | 3,059 frozen component records, schema, corpus manifest, and evidence coverage |
+| [`data/processed/`](data/processed/) | Fixed pilot and evaluation queries |
+| [`taxonomy/`](taxonomy/) | Final taxonomy in JSON and tree form, freeze metadata, and the input tree used for the offline rebuild |
+| [`multiagent/`](multiagent/) | Designer, Classifier, Refiner, MECE Validator, Leaf Validator, and the construction and validation workflows |
+| [`experiments/`](experiments/) | RQ1 reranker, shared retrieval code, and the joint RQ1 and RQ2 evaluation scripts |
 
-## Rebuild the final taxonomy offline
+## Research questions
 
-From the repository root, use Python 3 to apply the final scope repairs to the included integrated tree and run the rule checks.
+- **RQ1.** How effectively can taxonomy-based retrieval identify components satisfying deployment requirements compared with keyword-based retrieval?
+- **RQ2.** Can taxonomy help identify valid substitute components when a preferred component is unavailable or incompatible?
 
-    python3 -B taxonomy/capability-scope-repair-2026-11-26/build.py
-    python3 -B taxonomy/capability-scope-repair-2026-11-26/finalize.py
-    cmp taxonomy/capability-scope-repair-2026-11-26/taxonomy.json releases/experiment-20261205-9e5a36c11474/taxonomy.json
-    python3 -B taxonomy/capability-scope-repair-2026-11-26/validate.py
+RQ1 uses BM25 as the keyword baseline and also compares pure LSA, Taxonomy+LSA, and constraint-aware reranking. RQ2 evaluates simulated unavailability by removing a verified preferred component and checking candidates against the original deployment requirements.
 
-The frozen taxonomy has 88 nodes, 13 internal nodes, and 75 leaves. The construction runner and role prompts document the original model-assisted design and validation workflow. Repeating the historical LLM calls requires the original pilot inputs, evidence packets, model access, and, for embedding routing, the model files identified by the original runner. The offline rebuild above starts from the integrated tree.
+## Rebuild the taxonomy
 
-## Reproduce the reported independent-query evaluation
+Run from the repository root with Python 3.
 
-This repo provides the frozen experimental catalog and index, pinned evidence, rankings, and judgments. Extract it, install NumPy, and run the following from the extracted directory. The evaluation uses the frozen snapshot and runs offline.
+```bash
+python3 multiagent/offline_rebuild/build.py
+python3 multiagent/offline_rebuild/finalize.py
+cmp multiagent/offline_rebuild/taxonomy.json taxonomy/final/taxonomy.json
+python3 multiagent/offline_rebuild/validate.py
+```
 
-    cd experiments/rq-independent-20261206
-    shasum -a 256 -c protocol.sha256
-    python3 -B generate.py
-    python3 -B judge.py
-    python3 -B score.py
+The final taxonomy has 88 nodes, with 13 internal nodes and 75 leaves. The [construction runner](multiagent/construction/run.py) and [role prompts](multiagent/construction/prompts.py) contain the model-assisted workflow. A historical agent run requires the full corpus freeze manifest inputs, the pilot cohorts, source evidence, and access to the configured models.
 
-The public component corpus contains metadata and upstream source and weight links. Model weights and upstream source snapshots remain with their original publishers and licenses.
+## Reproduce the evaluation
+
+Extract `Codebase.zip` attached to the project report. Use the extracted archive root as `--bundle`. It supplies the frozen catalog and retrieval index, pinned evidence, and judgments. The public repository supplies the query definitions and experiment code.
+
+```bash
+python3 -m pip install -r experiments/requirements.txt
+shasum -a 256 -c experiments/evaluation/protocol.sha256
+python3 experiments/evaluation/generate.py --bundle /path/to/extracted/codebase
+python3 experiments/evaluation/score.py --bundle /path/to/extracted/codebase
+```
+
+The ranking and scoring runs are offline. Outputs go to `runs/evaluation/`. See the [evaluation protocol](experiments/evaluation/PROTOCOL.md) for eligibility, evidence labels, and metrics. Collected component records contain metadata and upstream links. Model weights remain with their original publishers.

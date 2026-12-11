@@ -1,6 +1,6 @@
 import json,copy,hashlib
 from pathlib import Path
-BASE=Path(__file__).resolve().parent.parent/'perception-mcpacific-v7-integrated'/'taxonomy.json'
+BASE=Path(__file__).resolve().parents[2]/'taxonomy/reference/integrated.json'
 OUT=Path(__file__).parent
 D=json.loads(BASE.read_text()); old=copy.deepcopy(D)
 def save(n,x): (OUT/n).write_text(json.dumps(x,indent=2,ensure_ascii=False)+'\n')

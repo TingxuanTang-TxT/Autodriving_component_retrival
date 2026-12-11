@@ -1,17 +1,16 @@
 """Offline constraint-aware ranker and frozen RQ1 comparison."""
 import argparse
 from collections import Counter
-import importlib.util
 import json
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 PRIOR = ROOT/'experiments/rq-focused-20261206'
-ENGINE = ROOT/'pipelines/rq_pilot/experiment.py'
-spec = importlib.util.spec_from_file_location('rq_pilot', ENGINE)
-pilot = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(pilot)
+ENGINE = ROOT/'experiments/shared/pilot.py'
+sys.path.insert(0, str(ENGINE.parent))
+import pilot
 from retrieval import dot, validate_query
 read, rows, write, write_rows = pilot.read, pilot.jsonl, pilot.write, pilot.write_rows
 
@@ -158,10 +157,12 @@ def evaluation(runs, labels, k=10):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output',type=Path,default=ROOT/'experiments/rq1-optimization-20261206')
+    parser.add_argument('--output',type=Path,default=ROOT/'runs/rq1')
     parser.add_argument('--query',type=Path)
+    parser.add_argument('--snapshot', type=Path, required=True)
+    parser.add_argument('--prior-run', type=Path, default=PRIOR)
     args=parser.parse_args()
-    snapshot=Path(read(ROOT/'experiments/rq-pilot-20261205/summary.json')['snapshot'])
+    snapshot=args.snapshot.resolve()
     r=pilot.Retriever(snapshot)
     pool=read(snapshot/'source_pool.json')
     signals={row['component_id']:source_signals(row,pool) for row in r.records}
@@ -170,13 +171,13 @@ def main():
         query=read(args.query)
         print(json.dumps(ranked(r,query,signals,docs)[:10],ensure_ascii=False,indent=2))
         return
-    scores=read(ENGINE.parent/'queries.json')
+    scores=read(pilot.PILOT_QUERIES)
     runs=[]
     for scenario in scores:
         query={'text':scenario['scenario'],'must':scenario['must'],'prefer':{}}
         runs.append({'query_id':scenario['id'],'method':'constraint_rerank','results':ranked(r,query,signals,docs)[:10]})
-    original=rows(PRIOR/'rq1_rankings.jsonl')
-    annotations=rows(PRIOR/'judgments.jsonl')
+    original=rows(args.prior_run/'rq1_rankings.jsonl')
+    annotations=rows(args.prior_run/'judgments.jsonl')
     labels={(row['query_id'],row['component_id']):label(row) for row in annotations}
     summary=evaluation(original+runs,labels)
     catalog={row['component_id']:row for row in r.records}

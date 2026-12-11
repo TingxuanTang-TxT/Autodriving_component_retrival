@@ -9,7 +9,7 @@ import random
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / 'experiment_ready'))
+PILOT_QUERIES = HERE.parents[1] / 'data/processed/pilot_queries.json'
 from common import jsonl, read, sha, snapshot_path, write, write_rows
 from retrieval import Retriever, assess, tokens
 
@@ -59,7 +59,7 @@ def generate(snapshot, output):
     records = {row['component_id']: row for row in retriever.records}
     paths = {cid: row['classifier_proposal']['proposed_path'] for cid, row in records.items()}
     docs = list(raw_documents(retriever.records))
-    scenarios = read(HERE / 'queries.json')
+    scenarios = read(PILOT_QUERIES)
     runs, pairs, comparisons = [], [], []
     pool = {}
     for scenario in scenarios:
@@ -133,7 +133,7 @@ def generate(snapshot, output):
     report = {
         'snapshot': str(snapshot), 'snapshot_fingerprint': read(snapshot/'fingerprint.json'),
         'retrieval_index_sha256': sha((snapshot/'retrieval_index/manifest.json').read_bytes()),
-        'query_sha256': sha((HERE/'queries.json').read_bytes()), 'method_names': METHODS,
+        'query_sha256': sha((PILOT_QUERIES).read_bytes()), 'method_names': METHODS,
         'queries': len(scenarios), 'rq1_rankings': len(runs),
         'rq2_provisional_cases': sum(bool(q.get('preferred_candidate')) for q in scenarios),
         'rq2_rankings': len(pairs), 'labeling_rows': len(judgments),
@@ -233,7 +233,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=('generate', 'score'))
     parser.add_argument('--snapshot')
-    parser.add_argument('--output', type=Path, default=HERE.parent.parent/'experiments'/'rq-pilot-20261205')
+    parser.add_argument('--output', type=Path, default=HERE.parents[1]/'runs'/'pilot')
     parser.add_argument('--labels', type=Path)
     args = parser.parse_args()
     if args.command == 'generate':

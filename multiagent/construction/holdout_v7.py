@@ -37,7 +37,7 @@ def prepare(project,work):
     tax=project/'taxonomy'
     v5=load(tax/'perception-mcpacific-v6/run/sample_manifest.json')
     prior=set(v5['prior_families'])|{x['family'] for x in v5['records']}|{'casa'}
-    corpus=project/'corpus/perception-v1'
+    corpus=project/'data/collected/perception-v1'
     component_path=corpus/'components.jsonl'
     checksum=sha(component_path)
     assert checksum==load(corpus/'freeze_manifest.json')['files']['components.jsonl']

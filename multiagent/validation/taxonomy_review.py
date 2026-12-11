@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """Independent node MECE and within-leaf document reviews, after mapping audit completes."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'experiments/shared'))
 from common import *
 from validation import api_engine
 from concurrent.futures import ThreadPoolExecutor,wait,FIRST_COMPLETED

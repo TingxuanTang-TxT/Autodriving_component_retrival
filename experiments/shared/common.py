@@ -43,6 +43,4 @@ def structural_check(tax):
 
 def snapshot_path(value=None):
  if value:return Path(value).resolve()
- pointer=PROJECT/'releases/CURRENT_EXPERIMENT.json'
- if not pointer.exists():raise ValueError('Run build_snapshot.py first')
- return Path(read(pointer)['snapshot'])
+ raise ValueError('Specify --snapshot with the frozen evaluation snapshot directory')

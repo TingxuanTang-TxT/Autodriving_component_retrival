@@ -323,7 +323,7 @@ def map_batch(agent,node,path,design,rows,encoder,calibration,phase):
     return results
 
 def load_inputs(project):
-    corpus=project/'corpus/perception-v1'
+    corpus=project/'data/collected/perception-v1'
     pilot=project/'pilot/perception-v1'
     freeze=corpus/'freeze_manifest.json'
     manifest=json.loads(freeze.read_text())

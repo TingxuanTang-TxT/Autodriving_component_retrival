@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Audit the NEW evidence snapshot using gpt-6-luna/high and the direct OpenAI API."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'experiments/shared'))
 from common import *
-import copy,importlib.util,sys,fcntl,collections,contextlib,io
+import copy,importlib.util,fcntl,collections,contextlib,io
 FORMAT='snapshot_contract_audit'
 FIELDS=['task','sensors','dimension','input_binding','framework','hardware','platform','model_format','classes']
 
 def api_engine():
- file=PROJECT/'pipelines/independent_validator/legacy_validator_engine.py'
+ file=PROJECT/'multiagent/validation/independent_validator.py'
  spec=importlib.util.spec_from_file_location('_snapshot_api_engine',file);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 
 def setup(snapshot):
- file=PROJECT/'pipelines/independent_validator/resume_validator.py'
+ file=PROJECT/'multiagent/validation/resume_validator.py'
  spec=importlib.util.spec_from_file_location('_snapshot_resume_engine',file);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);v=m.v
  old_body=m.body;old_check=m.check;old_summary=m.OLD_SUMMARIZE
  technical_prompt='''\nSNAPSHOT TECHNICAL ATTRIBUTES:
@@ -94,7 +98,7 @@ Boundary evidence must establish caller-facing numeric/machine-consumable per-sa
    tasks[cid]={'component_id':cid,'record':record,'classification':row['classification'],'sources':{key:pool[key] for key in row['evidence_source_ids']}}
   if len(tasks)!=3059:raise ValueError('Full frozen corpus required')
   work=snapshot/'validation';work.mkdir(exist_ok=True);lock=(work/'.pipeline.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-  policy={'snapshot_fingerprint':read(snapshot/'fingerprint.json'),'script_sha256':sha(Path(__file__).read_bytes()),'resume_engine_sha256':sha(file.read_bytes()),'legacy_engine_sha256':sha((PROJECT/'pipelines/independent_validator/legacy_validator_engine.py').read_bytes()),'batch_size_limit':batch_size,'max_batch_chars':300000,'schema_sha256':sha(packed(new_schema(['ID'],list(taxonomy['nodes'])))),'model':'gpt-6-luna','effort':'high'}
+  policy={'snapshot_fingerprint':read(snapshot/'fingerprint.json'),'script_sha256':sha(Path(__file__).read_bytes()),'resume_engine_sha256':sha(file.read_bytes()),'legacy_engine_sha256':sha((PROJECT/'multiagent/validation/independent_validator.py').read_bytes()),'batch_size_limit':batch_size,'max_batch_chars':300000,'schema_sha256':sha(packed(new_schema(['ID'],list(taxonomy['nodes'])))),'model':'gpt-6-luna','effort':'high'}
   if (work/'manifest.json').exists() and read(work/'manifest.json')!=policy:lock.close();raise ValueError('Validation policy changed; cannot mix receipts')
   if not (work/'manifest.json').exists():
    write(work/'manifest.json',policy);groups=[];current=[];size=len(json.dumps(taxonomy))

@@ -2,7 +2,7 @@
 """Resume the frozen Validator with source-shape recovery and explicit boundary checks."""
 from pathlib import Path
 import copy, importlib.util, collections, json, contextlib, io, sys
-ENGINE=Path(__file__).with_name('legacy_validator_engine.py')
+ENGINE=Path(__file__).with_name('independent_validator.py')
 spec=importlib.util.spec_from_file_location('_frozen_validator_engine',ENGINE)
 v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
 OLD_BODY=v.make_body;OLD_PREPARE=v.prepare;OLD_CHECK=v.check;OLD_SUMMARIZE=v.summarize

@@ -1,4 +1,8 @@
 __pycache__/
 *.py[cod]
 .DS_Store
-/taxonomy/capability-scope-repair-2026-11-26/*.json
+.venv/
+.env
+.env.*
+/multiagent/offline_rebuild/*.json
+/runs/

@@ -1,33 +1,43 @@
 """Score the shared blind pool and fixed-anchor removal runs."""
+import argparse
 from collections import Counter
 import hashlib
 import json
 from pathlib import Path
 from statistics import mean
 
-HERE=Path(__file__).resolve().parent
-def load(name):
-    return json.loads((HERE/name).read_text())
-def rows(name):
-    return [json.loads(x) for x in (HERE/name).read_text().splitlines()]
+ROOT = Path(__file__).resolve().parents[2]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--bundle', type=Path, required=True, help='Extracted report evaluation archive')
+parser.add_argument('--run-dir', type=Path, default=ROOT/'runs/evaluation')
+args = parser.parse_args()
+bundle = args.bundle.resolve()
+run_dir = args.run_dir.resolve()
+
+def rows(path):
+    return [json.loads(line) for line in path.read_text().splitlines()]
 
 
 def verified_local_source(source_id, expected_hash):
     if source_id != 'src_3be198263c1d1a183cf2c128':
         raise ValueError(f'Unexpected full-source reference {source_id}')
-    local_file = HERE.parents[1]/'sources/autoware/perception/autoware_lidar_centerpoint/src/node.cpp'
+    local_file = bundle/'sources/autoware/perception/autoware_lidar_centerpoint/src/node.cpp'
     data = local_file.read_bytes()
     if hashlib.sha256(data).hexdigest() != expected_hash:
         raise ValueError('Pinned Autoware source hash mismatch')
     return data.decode().splitlines()
 
-scenarios={x['id']:x for x in load('queries.json')}
-judgments=rows('judgments.jsonl')
+queries = ROOT/'data/processed/evaluation_queries.json'
+scenarios = {item['id']: item for item in json.loads(queries.read_text())}
+judgments = rows(bundle/'experiments/rq-independent-20261206/judgments.jsonl')
 labels={(r['query_id'],r['component_id']):r['status'] for r in judgments}
-blind=rows('blind_candidates.jsonl')
+blind=rows(run_dir/'blind_candidates.jsonl')
 assert len(labels)==len(judgments)==len(blind)
 assert {(r['query_id'],r['component_id']) for r in blind} == labels.keys()
-pool=json.loads(((HERE.parents[1]/load('run_manifest.json')['snapshot']).resolve()/'source_pool.json').read_text())
+manifest = json.loads((run_dir/'run_manifest.json').read_text())
+if hashlib.sha256(queries.read_bytes()).hexdigest() != manifest['query_sha256']:
+    raise ValueError('Run used a different query set')
+pool = json.loads((bundle/manifest['snapshot']/'source_pool.json').read_text())
 for r in judgments:
     assert r['status'] in ('pass','fail','unknown')
     assert r['status']=='unknown' or r['citations']
@@ -54,8 +64,8 @@ def evaluate(run,k):
             'hit_bounds':[int(bool(confirmed)),int(bool(confirmed or tally['unknown']))],
             'positions':[{'component_id':cid,'status':flag} for cid,flag in zip(ids,flags)]}
 
-rq1_runs=rows('rq1_rankings.jsonl')
-rq2_runs=rows('rq2_rankings.jsonl')
+rq1_runs=rows(run_dir/'rq1_rankings.jsonl')
+rq2_runs=rows(run_dir/'rq2_rankings.jsonl')
 methods=sorted({r['method'] for r in rq1_runs})
 anchors={q:s['anchor'] for q,s in scenarios.items() if 'anchor' in s}
 assert len(rq1_runs)==len(methods)*len(scenarios)==48
@@ -107,7 +117,7 @@ summary={'annotation_counts':dict(Counter(labels.values())),
          'rq1_summary':rq1_summary,'rq1_by_query':rq1,
          'rq1_paired_precision_at_10_delta_bounds':paired,
          'rq2_anchor_eligibility':eligibility,'rq2_summary':rq2_summary,'rq2_by_query':rq2}
-(HERE/'metrics.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
+(run_dir/'metrics.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
 for method in methods:
     print(method,rq1_summary[method][10],rq2_summary[method])
 print('anchors:',eligibility)
