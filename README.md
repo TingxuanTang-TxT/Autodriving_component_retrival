@@ -23,7 +23,7 @@ The frozen taxonomy has 88 nodes, 13 internal nodes, and 75 leaves. The construc
 
 ## Reproduce the reported independent-query evaluation
 
-The report's companion Codebase.zip provides the frozen experimental catalog and index, pinned evidence, rankings, and judgments. Extract it, install NumPy, and run the following from the extracted directory. The evaluation uses the frozen snapshot and runs offline.
+This repo provides the frozen experimental catalog and index, pinned evidence, rankings, and judgments. Extract it, install NumPy, and run the following from the extracted directory. The evaluation uses the frozen snapshot and runs offline.
 
     cd experiments/rq-independent-20261206
     shasum -a 256 -c protocol.sha256
