@@ -22,10 +22,10 @@ python3 multiagent/offline_rebuild/validate.py
 
 ## Reproduce the experiments
 
-Extract the separate evaluation archive, `Codebase.zip`. Pass its extracted directory to `--bundle`. Both scripts run offline and write results to `runs/evaluation/`.
+The scripts use the frozen evaluation inputs: the retrieval index, pinned source evidence, and recorded judgments. Set `--bundle` to the root of this input directory. Both scripts run offline and write results to `runs/evaluation/`.
 
 ```bash
 python3 -m pip install -r experiments/requirements.txt
-python3 experiments/evaluation/generate_rankings.py --bundle /path/to/extracted/archive
-python3 experiments/evaluation/score_rankings.py --bundle /path/to/extracted/archive
+python3 experiments/evaluation/generate_rankings.py --bundle /path/to/frozen-evaluation
+python3 experiments/evaluation/score_rankings.py --bundle /path/to/frozen-evaluation
 ```
