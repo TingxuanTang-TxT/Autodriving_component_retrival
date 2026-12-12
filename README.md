@@ -1,17 +1,22 @@
 # Autonomous-Driving Perception Component Retrieval and Substitution
 
-| Directory | Contents |
+The project organizes 3,059 perception component releases by task and public inference interface. RQ1 compares retrieval methods for a fixed set of deployment requirements. RQ2 evaluates documented replacements after the preferred component is removed.
+
+## Project files
+
+| Artifact | Location |
 | --- | --- |
-| [`data/collected/`](data/collected/) | 3,059 frozen component records, schema, corpus manifest, and evidence coverage |
-| [`data/processed/`](data/processed/) | Fixed pilot and evaluation queries |
-| [`taxonomy/`](taxonomy/) | Final taxonomy in JSON and tree form, freeze metadata, and the input tree used for the offline rebuild |
-| [`multiagent/`](multiagent/) | Designer, Classifier, Refiner, MECE Validator, Leaf Validator, and the construction and validation workflows |
-| [`experiments/`](experiments/) | RQ1 reranker, shared retrieval code, and the joint RQ1 and RQ2 evaluation scripts |
+| Frozen component records, schema, and evidence coverage | [Collected data](data/collected/perception-v1/) |
+| The 12 held-out evaluation queries and five planned removals | [Evaluation queries](data/processed/evaluation_queries.json) |
+| The 88-node taxonomy used in the report | [Taxonomy tree](taxonomy/final/taxonomy_tree.txt) and [taxonomy JSON](taxonomy/final/taxonomy.json) |
+| Designer, Classifier, Refiner, MECE Validator, and Leaf Validator | [Agent runner](multiagent/construction/run_taxonomy_agents.py) and [role prompts](multiagent/construction/prompts.py) |
+| RQ1 retrieval and RQ2 replacement rankings | [Generate rankings](experiments/evaluation/generate_rankings.py) |
+| Evidence-backed matches, precision bounds, and replacement results | [Score rankings](experiments/evaluation/score_rankings.py) |
+| Constraint-aware reranking | [Reranker implementation](experiments/rq1/constraint_reranker.py) |
 
+## Rebuild and check the taxonomy
 
-## Rebuild the taxonomy
-
-Run from the repository root with Python 3.
+These offline commands use the public repository files. The rebuild applies the final scope rules to the included intermediate tree. The comparison checks that the rebuilt JSON matches the frozen final taxonomy. The validator exercises 32 synthetic rule checks.
 
 ```bash
 python3 multiagent/offline_rebuild/build.py
@@ -20,17 +25,17 @@ cmp multiagent/offline_rebuild/taxonomy.json taxonomy/final/taxonomy.json
 python3 multiagent/offline_rebuild/validate.py
 ```
 
-The final taxonomy has 88 nodes, with 13 internal nodes and 75 leaves. The [construction runner](multiagent/construction/run.py) and [role prompts](multiagent/construction/prompts.py) contain the model-assisted workflow. A historical agent run requires the full corpus freeze manifest inputs, the pilot cohorts, source evidence, and access to the configured models.
+Historical agent runs require the original pilot inputs, source evidence, and configured models.
 
-## Reproduce the evaluation
+## Reproduce the RQ1 and RQ2 evaluation
 
-Extract `Codebase.zip` attached to the project report. Use the extracted archive root as `--bundle`. It supplies the frozen catalog and retrieval index, pinned evidence, and judgments. The public repository supplies the query definitions and experiment code.
+Full replay uses the separate frozen evaluation archive, `Codebase.zip`, which contains the retrieval index, pinned evidence, and recorded judgments. Its extracted root is the value of `--bundle`.
 
 ```bash
 python3 -m pip install -r experiments/requirements.txt
 shasum -a 256 -c experiments/evaluation/protocol.sha256
-python3 experiments/evaluation/generate.py --bundle /path/to/extracted/codebase
-python3 experiments/evaluation/score.py --bundle /path/to/extracted/codebase
+python3 experiments/evaluation/generate_rankings.py --bundle /path/to/extracted/codebase
+python3 experiments/evaluation/score_rankings.py --bundle /path/to/extracted/codebase
 ```
 
-The ranking and scoring runs are offline. Outputs go to `runs/evaluation/`. See the [evaluation protocol](experiments/evaluation/PROTOCOL.md) for eligibility, evidence labels, and metrics. Collected component records contain metadata and upstream links. Model weights remain with their original publishers.
+The scripts operate offline and save the RQ1 rankings, RQ2 replacement rankings, and score summary to `runs/evaluation/`. The [evaluation protocol](experiments/evaluation/PROTOCOL.md) defines the cutoffs, evidence labels, and rules for determining which removal scenarios qualify for scoring.

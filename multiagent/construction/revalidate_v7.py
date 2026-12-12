@@ -7,7 +7,7 @@ from pathlib import Path
 from freeze import dump, sha
 from holdout_v7 import load, prepare
 from retest import ROOTS, summarize
-from run import Agent, classify, leaf_shape, mece_shape
+from run_taxonomy_agents import Agent, classify, leaf_shape, mece_shape
 
 def model_record(row):
     return {k:v for k,v in row.items() if k not in {'evidence','weight','repository','source_revision','node'}}

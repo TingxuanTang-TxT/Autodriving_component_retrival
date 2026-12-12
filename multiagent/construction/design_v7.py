@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 from freeze import dump,sha
 from holdout_v7 import load
-from run import check_design
+from run_taxonomy_agents import check_design
 
 project,work=map(Path,sys.argv[1:3])
 prev=project/'taxonomy/perception-mcpacific-v6/run'

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from freeze import dump, jsonl, read, sha
-from run import Agent, classify, leaf_shape, mece_shape
+from run_taxonomy_agents import Agent, classify, leaf_shape, mece_shape
 from sample import group_id
 from sources import selects
 
